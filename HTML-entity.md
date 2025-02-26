@@ -6,6 +6,7 @@
 `&gt;`
 -  (Greater Than) = > → Používá se pro zobrazení znaku **"je větší/pravá ostrá závorka"** v HTML.
 
-`&lt;` a `&gt;` musí být použity, pokud chceme zobrazit HTML kód v rámci stránky správně, aniž by ho prohlížeč interpretoval jako skutečné HTML.
+
+Entity `&lt;` a `&gt;` musí být použity, pokud chceme zobrazit HTML kód v rámci stránky správně, aniž by ho prohlížeč interpretoval jako skutečné HTML.
 
 
