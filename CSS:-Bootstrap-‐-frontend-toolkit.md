@@ -1,4 +1,4 @@
-### Bootstrap - oficiální stránky
+**Bootstrap - oficiální stránky**
 https://getbootstrap.com/
 
 Oficiálně se Bootstrap označuje jako "frontend toolkit", což znamená, že nejde jen o framework, ale o sadu nástrojů pro vývoj uživatelského rozhraní.
