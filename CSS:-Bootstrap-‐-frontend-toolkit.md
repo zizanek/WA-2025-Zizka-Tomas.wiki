@@ -15,9 +15,22 @@ Bootstrap má prvky frameworku, ale není plnohodnotným CSS frameworkem jako na
 
 **Zásadní výhody Bootstrapu:**
 - Bootstrap je jako stavebnice
-  - máme připravené kostky (komponenty), které můžeme snadno použít a upravit. Navíc je k dispozici výborná dokumentace a není problém se velmi rychle naučit, jak to vše používat.
+  - Máme připravené kostky (komponenty), které můžeme snadno použít a upravit. Navíc je k dispozici výborná dokumentace a není problém se velmi rychle naučit, jak to vše používat.
 - Bootstrap je frontend toolkit
-  - obsahuje různé nástroje (grid, komponenty, utility třídy, JS pluginy), které efektivně pomáhají s tvorbou webu.
+  - Obsahuje různé nástroje (grid, komponenty, utility třídy, JS pluginy), které efektivně pomáhají s tvorbou webu.
 - Bootstrap je výborný nástroj pro rychlé vytvoření efektního webu
-  - umožňuje rychle vytvořit responzivní a moderní web, aniž by vývojář musel psát spoustu vlastního CSS nebo JavaScriptu
+  - Umožňuje rychle vytvořit responzivní a moderní web, aniž by vývojář musel psát spoustu vlastního CSS nebo JavaScriptu
+
+**Nevýhody Bootstrapu:**
+- Velká velikost souborů
+- Uniformní vzhled ("Bootstrap look")
+- Nadměrné použití tříd (Class Soup)
+- Omezené možnosti přizpůsobení komponent
+- Není nejvhodnější pro moderní frontend frameworky
+- Možnost závislosti na Bootstrapu
+  - Pokud vývojář příliš spoléhá na Bootstrap, může to omezit kreativitu a vést k tomu, že nebude znát CSS natolik dobře, aby vytvořil něco od nuly.
+
+**Kdy Bootstrap použít a kdy ne?**
+- Bootstrap je skvělý, pokud chceme rychle vytvořit responzivní web s hotovými komponentami.
+- Pokud chceme vysoce přizpůsobené UI nebo pracujeme s moderními frontend frameworky, existují lepší alternativy.
 
