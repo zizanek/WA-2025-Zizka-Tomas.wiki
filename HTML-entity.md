@@ -3,6 +3,7 @@
 
 `&lt;`
 - (Less Than) = < → Používá se pro zobrazení znaku **"je menší/levá ostrá závorka"** v HTML.
+
 `&gt;`
 -  (Greater Than) = > → Používá se pro zobrazení znaku **"je větší/pravá ostrá závorka"** v HTML.
 
