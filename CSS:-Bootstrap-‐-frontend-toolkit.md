@@ -108,6 +108,31 @@ Tento `<div>` slouží jako kontejner pro navigační menu, které se sbalí na 
 - třída `navbar-collapse`
   - Používá se uvnitř `.navbar` k označení části navigace, která se má sbalit na malých obrazovkách.
 
+
+
+`<ul class="navbar-nav ms-auto">`
+
+Tento <ul> slouží k zobrazení navigačních položek (`<li>`) v rámci Bootstrap navbaru a používá Bootstrap utility třídu pro zarovnání odkazu doprava.
+
+- třída `navbar-nav`
+  - Definuje seznam (`<ul>`) jako část navigační lišty v Bootstrap navbaru.
+
+- třída `ms-auto`
+  - Automaticky zarovná obsah doprava (margin-left: auto;).
+
+`<li class="nav-item">`
+    `<a class="nav-link" href="#buttons">Tlačítka</a>`
+`</li>`
+
+Tento kód představuje jednu navigační položku (`<li>`) v rámci Bootstrap navbaru. Každá položka obsahuje odkaz (<a>), který se chová jako navigační tlačítko.
+
+
+- třída `nav-item`
+  - Označuje `<li>` jako navigační položku v rámci navbaru.
+
+- třída `nav-link`
+  - Styluje `<a>` jako navigační odkaz podle Bootstrap stylů.
+
 ### Container
 `<div class="container">`
 
