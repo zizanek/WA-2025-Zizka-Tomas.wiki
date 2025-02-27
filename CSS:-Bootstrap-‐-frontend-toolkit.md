@@ -37,7 +37,7 @@ Bootstrap má prvky frameworku, ale není plnohodnotným CSS frameworkem jako na
 ---
 Příklady:
 
-#### `<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">`
+####`<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">`
 
 
 
