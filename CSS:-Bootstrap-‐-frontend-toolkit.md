@@ -34,3 +34,11 @@ Bootstrap má prvky frameworku, ale není plnohodnotným CSS frameworkem jako na
 - Bootstrap je skvělý, pokud chceme rychle vytvořit responzivní web s hotovými komponentami.
 - Pokud chceme vysoce přizpůsobené UI nebo pracujeme s moderními frontend frameworky, existují lepší alternativy.
 
+---
+Příklady:
+
+#### `<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">`
+
+
+
+
