@@ -98,6 +98,15 @@ Tento kód se používá v Bootstrap navigaci (navbar) pro rozbalovací menu na 
 - atribut `data-bs-target="#navbarNav"`
   - Určuje, který prvek (s ID `navbarNav`) se má rozbalit/sbalit.
 
+`<div class="collapse navbar-collapse" id="navbarNav">`
+
+Tento `<div>` slouží jako kontejner pro navigační menu, které se sbalí na menších obrazovkách a rozbalí po kliknutí na tlačítko hamburger menu.
+
+- třída `collapse `
+  - Bootstrap třída pro skrývání a zobrazování obsahu (menu se standardně skrývá na mobilních zařízeních).  
+
+- třída `navbar-collapse`
+  - Používá se uvnitř `.navbar` k označení části navigace, která se má sbalit na malých obrazovkách.
 
 ### Container
 `<div class="container">`
