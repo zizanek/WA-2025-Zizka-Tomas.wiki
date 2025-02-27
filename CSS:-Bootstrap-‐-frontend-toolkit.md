@@ -37,6 +37,9 @@ Bootstrap má prvky frameworku, ale není plnohodnotným CSS frameworkem jako na
 ---
 **Příklady:**
 
+
+### Navigace
+
 `<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">`
 
 používá Bootstrap třídy k vytvoření responzivní navigace. Každá třída má svůj specifický význam:
@@ -71,3 +74,22 @@ používá Bootstrap třídy k vytvoření responzivní navigace. Každá tříd
   - Další možnosti:
     - `fixed-bottom` → Navigace bude přilepená dole.
     - `sticky-top` → Navigace zůstane fixovaná až po scrollování k ní (není pevně na začátku).
+
+
+### Container
+`<div class="container">`
+
+V Bootstrapu je container klíčová třída, která slouží k zarovnání a správnému rozložení obsahu na stránce.
+
+Co dělá?
+- Nastavuje maximální šířku stránky podle velikosti obrazovky.
+- Automaticky přidává vodorovné okraje (marginy) pro zarovnání obsahu doprostřed.
+
+- Používá se jako hlavní obalový prvek pro rozvržení stránky.
+
+- `container` → Maximální šířka se mění podle velikosti obrazovky.
+- `container-fluid` → Vždy 100% šířky, nikdy neomezený.
+- `container-{breakpoint}` → Kombinace obou – fluidní do určité velikosti, pak fixní.
+
+
+
