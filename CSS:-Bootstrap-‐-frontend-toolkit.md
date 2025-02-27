@@ -35,9 +35,16 @@ Bootstrap má prvky frameworku, ale není plnohodnotným CSS frameworkem jako na
 - Pokud chceme vysoce přizpůsobené UI nebo pracujeme s moderními frontend frameworky, existují lepší alternativy.
 
 ---
-Příklady:
+**Příklady:**
 
-####`<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">`
+`<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">`
+
+používá Bootstrap třídy k vytvoření responzivní navigace. Každá třída má svůj specifický význam:
+
+- `navbar`
+  - **Základní třída Bootstrapu pro navigaci.**
+  - Přidává výchozí styl a rozložení navigační lišty.
+  - Používá se vždy při tvorbě navigace v Bootstrapu.
 
 
 
