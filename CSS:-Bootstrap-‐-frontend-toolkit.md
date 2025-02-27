@@ -76,6 +76,12 @@ používá Bootstrap třídy k vytvoření responzivní navigace. Každá tříd
     - `sticky-top` → Navigace zůstane fixovaná až po scrollování k ní (není pevně na začátku).
 
 
+`<a class="navbar-brand" href="#">Bootstrap Showcase</a>`
+- `class="navbar-brand"`
+  - Speciální Bootstrap třída pro hlavní značku/logotyp v navigaci.
+  - Automaticky nastavuje větší písmo, tučné písmo a zarovnání.
+  - Pokud je uvnitř navigace (.navbar), přizpůsobí se jejímu stylu.
+
 ### Container
 `<div class="container">`
 
@@ -91,5 +97,4 @@ Co dělá?
 - `container-fluid` → Vždy 100% šířky, nikdy neomezený.
 - `container-{breakpoint}` → Kombinace obou – fluidní do určité velikosti, pak fixní.
 
-
-
+ 
