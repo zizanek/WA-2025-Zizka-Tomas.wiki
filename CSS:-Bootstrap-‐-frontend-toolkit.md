@@ -46,6 +46,14 @@ používá Bootstrap třídy k vytvoření responzivní navigace. Každá tříd
   - Přidává výchozí styl a rozložení navigační lišty.
   - Používá se vždy při tvorbě navigace v Bootstrapu.
 
+- `navbar-expand-lg`
+  - Říká, že navigace bude rozbalovací pouze na malých obrazovkách.
+  - `lg` znamená large (≥992px) → navigace bude rozbalená na velkých obrazovkách a sbalená (hamburger menu) na menších
+  - Další možnosti:
+    - `navbar-expand-sm` → Rozbalí se už při ≥576px.
+    - `navbar-expand-md` → Rozbalí se při ≥768px.
+    - `navbar-expand-xl` → Rozbalí se při ≥1200px.
+    - Bez `navbar-expand-*` → Navigace bude vždy hamburger menu.
 
 
 
