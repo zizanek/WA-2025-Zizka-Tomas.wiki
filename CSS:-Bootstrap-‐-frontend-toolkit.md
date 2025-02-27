@@ -55,5 +55,19 @@ používá Bootstrap třídy k vytvoření responzivní navigace. Každá tříd
     - `navbar-expand-xl` → Rozbalí se při ≥1200px.
     - Bez `navbar-expand-*` → Navigace bude vždy hamburger menu.
 
+- `navbar-dark`
+  - Mění barvu textu a ikon na světlou (bílé písmo).
+  - Používá se pro tmavé pozadí, aby byl text viditelný.
+  - Alternativně lze použít: `navbar-light` → Pro světlé pozadí (tmavé písmo).
 
-
+- `bg-dark`
+  - Nastavuje tmavé pozadí navigace (background-color: #343a40;).
+  - Další možnosti:
+    - `bg-light` → Světlé pozadí.
+    - `bg-primary` → Modré pozadí.
+    - `bg-danger` → Červené pozadí atd.
+- `fixed-top`
+  - Fixuje navigaci na vrchu stránky (i při scrollování zůstane viditelná).
+  - Další možnosti:
+    - `fixed-bottom` → Navigace bude přilepená dole.
+    - `sticky-top` → Navigace zůstane fixovaná až po scrollování k ní (není pevně na začátku).
