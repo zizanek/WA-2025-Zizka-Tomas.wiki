@@ -82,6 +82,22 @@ používá Bootstrap třídy k vytvoření responzivní navigace. Každá tříd
   - Automaticky nastavuje větší písmo, tučné písmo a zarovnání.
   - Pokud je uvnitř navigace (.navbar), přizpůsobí se jejímu stylu.
 
+
+`<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">`
+    `<span class="navbar-toggler-icon"></span>`
+`</button>`
+Tento kód se používá v Bootstrap navigaci (navbar) pro rozbalovací menu na menších obrazovkách.
+- třída `navbar-toggler`
+  - Styluje tlačítko pro otevření/zavření hamburger menu.
+- třída `navbar-toggler-icon`
+  - Přidává ikonku hamburger menu (tři čárky).
+
+- atribut `data-bs-toggle="collapse"`
+  - Říká, že se po kliknutí má něco roztáhnout/sbalit.
+- atribut `data-bs-target="#navbarNav"`
+  - Určuje, který prvek (s ID `navbarNav`) se má rozbalit/sbalit.
+
+
 ### Container
 `<div class="container">`
 
