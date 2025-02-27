@@ -86,6 +86,7 @@ používá Bootstrap třídy k vytvoření responzivní navigace. Každá tříd
 `<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">`
     `<span class="navbar-toggler-icon"></span>`
 `</button>`
+
 Tento kód se používá v Bootstrap navigaci (navbar) pro rozbalovací menu na menších obrazovkách.
 - třída `navbar-toggler`
   - Styluje tlačítko pro otevření/zavření hamburger menu.
