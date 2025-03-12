@@ -6,3 +6,8 @@
 
 pro MacOS:
 - https://www.mamp.info/
+
+
+
+databáze:
+https://dev.mysql.com/downloads
