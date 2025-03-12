@@ -33,7 +33,7 @@ Pro responzivní layouty jsou nejvhodnější **procenta a viewportové jednotky
 | Jednotka | Popis |
 |----------|-------|
 | `px` | Pevná velikost, omezená flexibilita. |
-| `%` | Relativní k rodiči, vhodné pro flexibilní layouty. |
+| `%` | Relativní k rodiči, vhodné pro flexibilní layouty. Procenta jsou relativní jednotky, které vykreslují prvek relativně k velikosti jeho rodičovského prvku. Slouží jako procentuální podíl svého obalujícího bloku a vždy se vztahují k nejbližšímu rodiči. |
 | `vw` | Relativní k šířce okna (viewport width). |
 | `vh` | Relativní k výšce okna (viewport height). |
 | `min-width`, `max-width` | Omezují velikost prvků pro lepší kontrolu. |
