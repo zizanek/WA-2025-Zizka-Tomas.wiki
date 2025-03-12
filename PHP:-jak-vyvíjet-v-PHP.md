@@ -4,10 +4,11 @@
 
 - https://herd.laravel.com/
 
-pro MacOS:
+**pro MacOS:**
 - https://www.mamp.info/
+- https://herd.laravel.com/
 
 
 
-databáze:
-https://dev.mysql.com/downloads
+**databáze:**
+- https://dev.mysql.com/downloads
