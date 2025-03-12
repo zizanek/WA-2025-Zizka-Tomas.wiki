@@ -27,7 +27,7 @@ button { font-size: 1.2em; } /* Relativní k rodiči */
 
 ---
 
-## 3️⃣ Jednotky vhodné pro šířky a layouty
+## Jednotky vhodné pro šířky a layouty
 Pro responzivní layouty jsou nejvhodnější **procenta a viewportové jednotky**:
 
 | Jednotka | Popis |
