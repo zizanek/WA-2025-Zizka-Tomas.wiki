@@ -77,3 +77,28 @@ button { padding: 0.5em 1em; } /* Škáluje s font-size tlačítka */
 ```
 
 ---
+
+## 6️⃣ Moderní přístupy k CSS jednotkám
+### 📌 Použití `clamp()`, `min()`, `max()`
+Pro **lepší škálování** lze kombinovat pevné a flexibilní jednotky:
+```css
+h1 { font-size: clamp(1.5rem, 2vw, 3rem); }
+```
+- **min:** nikdy menší než `1.5rem`.
+- **preferred:** roste podle viewportu (`2vw`).
+- **max:** nikdy větší než `3rem`.
+
+### 📌 Proč Tailwind CSS používá `rem`?
+Tailwind CSS **standardně používá `rem`** místo `px`, aby zajistil **lepší přístupnost** a možnost **úprav velikosti v prohlížeči**.
+
+```js
+module.exports = {
+  theme: {
+    extend: {
+      fontSize: {
+        base: '18px', // Nyní 1rem = 18px
+      },
+    },
+  },
+};
+```
