@@ -78,8 +78,8 @@ button { padding: 0.5em 1em; } /* Škáluje s font-size tlačítka */
 
 ---
 
-## 6️⃣ Moderní přístupy k CSS jednotkám
-### 📌 Použití `clamp()`, `min()`, `max()`
+## 6) Moderní přístupy k CSS jednotkám
+### Použití `clamp()`, `min()`, `max()`
 Pro **lepší škálování** lze kombinovat pevné a flexibilní jednotky:
 ```css
 h1 { font-size: clamp(1.5rem, 2vw, 3rem); }
@@ -89,7 +89,7 @@ h1 { font-size: clamp(1.5rem, 2vw, 3rem); }
 - **max:** nikdy nebude větší než `3rem`.
 
 Bližší vysvětlení: 
-- Velikost písma <h1> se bude dynamicky měnit, ale bude mít minimální a maximální hranice.
+- Velikost písma `<h1>` se bude dynamicky měnit, ale bude mít minimální a maximální hranice.
 - Funkce `clamp(min, preferred, max)` nastaví škálovatelnou hodnotu mezi třemi limity:
 
 | Argument | Co znamená | Vysvětlení |
