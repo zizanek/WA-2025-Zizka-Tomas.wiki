@@ -128,7 +128,7 @@ module.exports = {
 .container { width: 80%; max-width: 1200px; font-size: 1rem; }
 ```
 
-### 🔹 Příklad 2: Použití `clamp()` místo pevné velikosti
+### Příklad 2: Použití `clamp()` místo pevné velikosti
 ❌ **Špatně:**
 ```css
 h1 { font-size: 24px; }
@@ -142,3 +142,15 @@ h1 { font-size: clamp(1.5rem, 28px, 2.5rem); }
 ```css
 h1 { font-size: clamp(1.5rem, 2vw, 2.5rem); }
 ```
+---
+
+## Shrnutí nejlepšího použití jednotek
+| Použití | Doporučené jednotky | Poznámka |
+|---------|---------------------|----------|
+| **Text** | `rem` | Nejlepší pro konzistentní velikost. |
+| **Tlačítka** | `em` | Zajišťuje škálování s rodičem. |
+| **Layouty** | `%`, `vw` | Responzivní šířka a výška. |
+| **Mezery** | `em`, `rem` | Relativní padding/margin. |
+| **Responzivní prvky** | `clamp()`, `min()`, `max()` | Dynamické škálování. |
+
+
