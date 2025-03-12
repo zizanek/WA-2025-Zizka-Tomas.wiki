@@ -116,3 +116,14 @@ module.exports = {
   },
 };
 ```
+
+## 7) Praktické příklady a cvičení
+### **Příklad 1:** Převod pevného designu na responzivní
+❌ **Špatně:**
+```css
+.container { width: 800px; height: 400px; font-size: 16px; }
+```
+✅ **Správně:**
+```css
+.container { width: 80%; max-width: 1200px; font-size: 1rem; }
+```
