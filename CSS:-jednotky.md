@@ -15,7 +15,7 @@ Pro textové prvky je důležité zajistit **čitelnost a škálovatelnost**. Do
 |----------|-------|
 | `px` | Pevná velikost, nevhodná pro škálování. |
 | `rem` | Relativní k výchozí velikosti `html` (doporučeno). |
-| `em` | Relativní k rodičovskému prvku, vhodné pro tlačítka a komponenty. |
+| `em` | Relativní k rodičovskému prvku, vhodné pro tlačítka a komponenty. Podobně jako `rem` je `em` relativní měrnou jednotkou. Na rozdíl od `rem` je však `em` relativní vůči velikosti písma nadřazeného prvku nebo velikosti písma nejbližšího nadřazeného prvku **s definovanou velikostí písma**.|
 | `%` | Méně časté, ale možné pro relativní změny textu. |
 
 **Příklad:**
@@ -152,5 +152,10 @@ h1 { font-size: clamp(1.5rem, 2vw, 2.5rem); }
 | **Layouty** | `%`, `vw` | Responzivní šířka a výška. |
 | **Mezery** | `em`, `rem` | Relativní padding/margin. |
 | **Responzivní prvky** | `clamp()`, `min()`, `max()` | Dynamické škálování. |
+
+## 8) Doporučené odkazy
+
+**Užitečné odkazy:**
+- https://www.w3schools.com/cssref/css_units.php
 
 
