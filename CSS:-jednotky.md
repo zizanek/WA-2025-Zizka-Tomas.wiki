@@ -118,7 +118,7 @@ module.exports = {
 ```
 
 ## 7) Praktické příklady a cvičení
-### **Příklad 1:** Převod pevného designu na responzivní
+### Příklad 1: Převod pevného designu na responzivní
 ❌ **Špatně:**
 ```css
 .container { width: 800px; height: 400px; font-size: 16px; }
@@ -126,4 +126,19 @@ module.exports = {
 ✅ **Správně:**
 ```css
 .container { width: 80%; max-width: 1200px; font-size: 1rem; }
+```
+
+### 🔹 Příklad 2: Použití `clamp()` místo pevné velikosti
+❌ **Špatně:**
+```css
+h1 { font-size: 24px; }
+```
+```css
+h1 { font-size: clamp(1.5rem, 28px, 2.5rem); }
+```
+
+
+✅ **Správně:**
+```css
+h1 { font-size: clamp(1.5rem, 2vw, 2.5rem); }
 ```
