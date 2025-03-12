@@ -92,11 +92,11 @@ Bližší vysvětlení:
 - Velikost písma `<h1>` se bude dynamicky měnit, ale bude mít minimální a maximální hranice.
 - Funkce `clamp(min, preferred, max)` nastaví škálovatelnou hodnotu mezi třemi limity:
 
-| Argument | Co znamená | Vysvětlení |
-|----------|-------|-------|
-| 1.5rem | Minimální velikost | Písmo nebude menší než 1.5rem (např. 24px, pokud html { font-size: 16px; }). |
-| 2vw | Doporučená velikost | Velikost textu je primárně určena viewport width (2 % šířky okna). |
-| 3rem | Maximální velikost | Písmo nebude větší než 3rem (např. 48px). |
+| Argument | Co znamená | Vysvětlení | Chování |
+|--------|-------|-------|-------|
+| 1.5rem | Minimální velikost | Písmo nebude menší než 1.5rem (např. 24px, pokud html { font-size: 16px; }). | Pokud je šířka okna malá (např. na mobilu), písmo bude alespoň 1.5rem. |
+| 2vw | Doporučená velikost | Velikost textu je primárně určena viewport width (2 % šířky okna). | Pokud je šířka okna střední, velikost písma bude 2vw (např. 2 % šířky okna). |
+| 3rem | Maximální velikost | Písmo nebude větší než 3rem (např. 48px). | Pokud je šířka okna velká (např. na širokém monitoru), písmo nepřekročí 3rem. | 
 
 
 
