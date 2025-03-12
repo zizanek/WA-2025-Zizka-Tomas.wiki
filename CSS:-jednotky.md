@@ -27,7 +27,7 @@ button { font-size: 1.2em; } /* Relativní k rodiči */
 
 ---
 
-## Jednotky vhodné pro šířky a layouty
+## 3) Jednotky vhodné pro šířky a layouty
 Pro responzivní layouty jsou nejvhodnější **procenta a viewportové jednotky**:
 
 | Jednotka | Popis |
@@ -46,7 +46,7 @@ Pro responzivní layouty jsou nejvhodnější **procenta a viewportové jednotky
 
 ---
 
-## 4️⃣ Jednotky vhodné pro výšku prvků
+## 4) Jednotky vhodné pro výšku prvků
 | Jednotka | Popis |
 |----------|-------|
 | `px` | Pevná výška, problematická pro responzivitu. |
@@ -62,7 +62,7 @@ Pro responzivní layouty jsou nejvhodnější **procenta a viewportové jednotky
 
 ---
 
-## 5️⃣ Jednotky vhodné pro mezery (margin, padding, gap)
+## 5) Jednotky vhodné pro mezery (margin, padding, gap)
 | Jednotka | Popis |
 |----------|-------|
 | `px` | Pevné mezery, neflexibilní. |
