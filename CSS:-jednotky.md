@@ -14,7 +14,7 @@ Pro textové prvky je důležité zajistit **čitelnost a škálovatelnost**. Do
 | Jednotka | Popis |
 |----------|-------|
 | `px` | Pevná velikost, nevhodná pro škálování. |
-| `rem` | Relativní k výchozí velikosti `html` (doporučeno). |
+| `rem` | Relativní k výchozí velikosti `html` (doporučeno). Jednotka **rem** v CSS znamená „root em“. Jedná se o relativní měrnou jednotku, která je vztažena k velikosti písma kořenového prvku. Jeden `rem` se rovná velikosti písma kořenového prvku. Kořenový prvek má v mnoha prohlížečích výchozí velikost `16px`, takže `1rem` se rovná `16px`. |
 | `em` | Relativní k rodičovskému prvku, vhodné pro tlačítka a komponenty. Podobně jako `rem` je `em` relativní měrnou jednotkou. Na rozdíl od `rem` je však `em` relativní vůči velikosti písma nadřazeného prvku nebo velikosti písma nejbližšího nadřazeného prvku **s definovanou velikostí písma**.|
 | `%` | Méně časté, ale možné pro relativní změny textu. |
 
