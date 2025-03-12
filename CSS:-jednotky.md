@@ -6,9 +6,9 @@ Jednotky v CSS určují, **jak velké budou prvky na stránce**. Správná volba
 CSS jednotky lze rozdělit na **absolutní** a **relativní**:
 
 - **Absolutní jednotky** – pevné, vždy stejné (např. `px`, `cm`).
-- **Relativní jednotky** – mění se podle kontextu (např. `%`, `em`, `rem`, `vw`).
+- **Relativní jednotky** – mění se podle kontextu (např. `%`, `em`, `rem`, `vw`, `vh`).
 
-## 2️⃣ Jednotky vhodné pro text
+## 2) Jednotky vhodné pro text
 Pro textové prvky je důležité zajistit **čitelnost a škálovatelnost**. Doporučené jednotky:
 
 | Jednotka | Popis |
