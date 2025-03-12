@@ -84,9 +84,23 @@ Pro **lepší škálování** lze kombinovat pevné a flexibilní jednotky:
 ```css
 h1 { font-size: clamp(1.5rem, 2vw, 3rem); }
 ```
-- **min:** nikdy menší než `1.5rem`.
+- **min:** nikdy nebude menší než `1.5rem`.
 - **preferred:** roste podle viewportu (`2vw`).
-- **max:** nikdy větší než `3rem`.
+- **max:** nikdy nebude větší než `3rem`.
+
+Bližší vysvětlení: 
+- Velikost písma <h1> se bude dynamicky měnit, ale bude mít minimální a maximální hranice.
+- Funkce `clamp(min, preferred, max)` nastaví škálovatelnou hodnotu mezi třemi limity:
+
+| Argument | Co znamená | Vysvětlení |
+|----------|-------|-------|
+| 1.5rem | Minimální velikost | Písmo nebude menší než 1.5rem (např. 24px, pokud html { font-size: 16px; }). |
+| 2vw | Doporučená velikost | Velikost textu je primárně určena viewport width (2 % šířky okna). |
+| 3rem | Maximální velikost | Písmo nebude větší než 3rem (např. 48px). |
+
+
+
+
 
 ### 📌 Proč Tailwind CSS používá `rem`?
 Tailwind CSS **standardně používá `rem`** místo `px`, aby zajistil **lepší přístupnost** a možnost **úprav velikosti v prohlížeči**.
