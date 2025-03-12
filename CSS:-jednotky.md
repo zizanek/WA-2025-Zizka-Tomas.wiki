@@ -1,9 +1,79 @@
 # Průvodce CSS jednotkami
 
-## 1️⃣ Úvod do jednotek v CSS
+## 1) Úvod do jednotek v CSS
 Jednotky v CSS určují, **jak velké budou prvky na stránce**. Správná volba jednotky je klíčová pro **responzivitu, přístupnost a konzistenci designu**.
 
 CSS jednotky lze rozdělit na **absolutní** a **relativní**:
 
 - **Absolutní jednotky** – pevné, vždy stejné (např. `px`, `cm`).
 - **Relativní jednotky** – mění se podle kontextu (např. `%`, `em`, `rem`, `vw`).
+
+## 2️⃣ Jednotky vhodné pro text
+Pro textové prvky je důležité zajistit **čitelnost a škálovatelnost**. Doporučené jednotky:
+
+| Jednotka | Popis |
+|----------|-------|
+| `px` | Pevná velikost, nevhodná pro škálování. |
+| `rem` | Relativní k výchozí velikosti `html` (doporučeno). |
+| `em` | Relativní k rodičovskému prvku, vhodné pro tlačítka a komponenty. |
+| `%` | Méně časté, ale možné pro relativní změny textu. |
+
+**Příklad:**
+```css
+html { font-size: 16px; }
+h1 { font-size: 2rem; }  /* 32px */
+button { font-size: 1.2em; } /* Relativní k rodiči */
+```
+
+---
+
+## 3️⃣ Jednotky vhodné pro šířky a layouty
+Pro responzivní layouty jsou nejvhodnější **procenta a viewportové jednotky**:
+
+| Jednotka | Popis |
+|----------|-------|
+| `px` | Pevná velikost, omezená flexibilita. |
+| `%` | Relativní k rodiči, vhodné pro flexibilní layouty. |
+| `vw` | Relativní k šířce okna (viewport width). |
+| `vh` | Relativní k výšce okna (viewport height). |
+| `min-width`, `max-width` | Omezují velikost prvků pro lepší kontrolu. |
+
+**Příklad:**
+```css
+.container { width: 80%; max-width: 1200px; }
+.full-width { width: 100vw; height: 50vh; }
+```
+
+---
+
+## 4️⃣ Jednotky vhodné pro výšku prvků
+| Jednotka | Popis |
+|----------|-------|
+| `px` | Pevná výška, problematická pro responzivitu. |
+| `%` | Relativní k rodiči (pokud má výšku). |
+| `vh` | Výška podle viewportu, ideální pro fullscreen sekce. |
+| `min-height`, `max-height` | Dobré pro kontrolu roztažitelnosti prvku. |
+
+**Příklad:**
+```css
+.hero { height: 100vh; }
+.flex-item { min-height: 200px; max-height: 500px; }
+```
+
+---
+
+## 5️⃣ Jednotky vhodné pro mezery (margin, padding, gap)
+| Jednotka | Popis |
+|----------|-------|
+| `px` | Pevné mezery, neflexibilní. |
+| `em` | Relativní k velikosti písma, skvělé pro paddingy. |
+| `rem` | Relativní k celému layoutu, konzistentní napříč prvky. |
+| `%` | Flexibilní mezery, ale méně používané. |
+
+**Příklad:**
+```css
+button { padding: 0.5em 1em; } /* Škáluje s font-size tlačítka */
+.container { margin: 5%; } /* Relativní mezery */
+```
+
+---
