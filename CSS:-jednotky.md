@@ -157,5 +157,6 @@ h1 { font-size: clamp(1.5rem, 2vw, 2.5rem); }
 
 **Užitečné odkazy:**
 - https://www.w3schools.com/cssref/css_units.php
+- https://www.freecodecamp.org/news/css-units-when-to-use-each-one/
 
 
