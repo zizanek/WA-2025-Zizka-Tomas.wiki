@@ -245,6 +245,7 @@ class Book {
 
 ### soubor app\controllers\BookController.php
 - provede uložení dat z formuláře do tabulky knihy
+- obecně slouží jako controler v MVC architektuře, který zpracovává požadavky uživatele související s knihami, volá metody modelu Book.php a předává data do pohledů (views)
 
 ```php
 <?php
