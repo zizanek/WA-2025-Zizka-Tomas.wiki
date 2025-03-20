@@ -1,0 +1,1 @@
+https://www.itnetwork.cz/navrh/mvc-architektura-navrhovy-vzor
