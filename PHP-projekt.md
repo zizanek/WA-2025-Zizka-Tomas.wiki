@@ -1,4 +1,4 @@
-```
+``` bash
 /project-root
 │── /app
 │   │── /controllers
