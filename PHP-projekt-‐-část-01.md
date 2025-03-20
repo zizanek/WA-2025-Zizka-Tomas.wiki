@@ -69,7 +69,7 @@ CREATE TABLE books (
 ### soubor app\views\books\book_create.php
 - v tomto souboru je formulář (musíme do něj přidat linky pro Bootstrap)
 
-```
+```html
 <!DOCTYPE html>
 <html lang="cs">
 <head>
