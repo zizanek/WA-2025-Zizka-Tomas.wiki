@@ -1,4 +1,6 @@
-``` bash
+### Struktura projektu:
+
+``` 
 /project-root
 │── /app
 │   │── /controllers
@@ -43,4 +45,22 @@
 │── README.md                         (Popis projektu)
 │── database.sql                       (Soubor s exportem struktury DB)
 
+```
+### Tabulka pro knihy
+
+```
+CREATE TABLE books (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    subcategory VARCHAR(100) DEFAULT NULL,
+    year YEAR NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    isbn VARCHAR(20) NOT NULL UNIQUE,
+    description TEXT,
+    link VARCHAR(255),
+    images JSON DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 ```
