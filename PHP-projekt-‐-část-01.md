@@ -158,4 +158,96 @@ CREATE TABLE books (
 </body>
 </html>
 ```
+
+### soubor app\models\Database.php
+- v tomto souboru zajistíme připojení k databázi
+
+```php
+<?php
+
+class Database {
+    private $host = "localhost";
+    private $db_name = "wa_2025_tz_01";
+    private $username = "root";
+    private $password = "";
+    public $conn;
+
+    public function getConnection() {
+        
+        // Odpojí připojení k databázi tím, že změní proměnnou $this->conn na null.
+        // Ukončí existující PDO objekt, což může být užitečné pro správu paměti.
+        $this->conn = null;
+        
+        try {
+            
+            // PDO (PHP Data Objects) – Bezpečné a univerzální připojení k databázi
+            // PDO je rozhraní pro práci s databázemi v PHP.
+            $this->conn = new PDO("mysql:host=" . $this->host . ";dbname=" . $this->db_name, $this->username, $this->password);
+            
+            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            
+            // Výpis informace o úspěšném připojení (pro testování)
+            // echo "Připojení k databázi bylo úspěšné!<br>";
+            
+        } catch (PDOException $exception) {
+            echo "Chyba připojení: " . $exception->getMessage();
+        }
+        return $this->conn;
+    }
+}
+
+// Pro otestování připojení stačí tento soubor spustit
+// Můžete tento kód zakomentovat po ověření
+// $database = new Database();
+// $database->getConnection();
+```
+
+
+### soubor app\models\Book.php
+- model pro uložení dat
+
+```php
+<?php
+
+class Book {
+    private $db;
+
+    public function __construct($db) {
+        $this->db = $db;
+    }
+
+    public function create($title, $author, $category, $subcategory, $year, $price, $isbn, $description, $link, $images) {
+        
+        // Dvojtečka označuje pojmenovaný parametr => Místo přímých hodnot se používají placeholdery.
+        // PDO je pak nahradí skutečnými hodnotami při volání metody execute().
+        // Chrání proti SQL injekci (bezpečnější než přímé vložení hodnot).
+        $sql = "INSERT INTO books (title, author, category, subcategory, year, price, isbn, description, link, images) 
+                VALUES (:title, :author, :category, :subcategory, :year, :price, :isbn, :description, :link, :images)";
+        
+        $stmt = $this->db->prepare($sql);
+        
+        return $stmt->execute([
+            ':title' => $title,
+            ':author' => $author,
+            ':category' => $category,
+            ':subcategory' => $subcategory ?: null,
+            ':year' => $year,
+            ':price' => $price,
+            ':isbn' => $isbn,
+            ':description' => $description,
+            ':link' => $link,
+            ':images' => json_encode($images) // Ukládání obrázků jako JSON
+        ]);
+    }
+}
+```
+
+### soubor app\controllers\BookController.php
+- provede uložení dat z formuláře do tabulky knihy
+
+```php
+```
+
+
+
  
