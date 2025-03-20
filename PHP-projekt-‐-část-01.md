@@ -204,7 +204,8 @@ class Database {
 
 
 ### soubor app\models\Book.php
-- model pro uložení dat
+- model pro uložení dat (zatím)
+- slouží jako model v MVC architektuře, který spravuje operace s databázovou tabulkou books (např. vkládání, aktualizaci, mazání a načítání knih).
 
 ```php
 <?php
