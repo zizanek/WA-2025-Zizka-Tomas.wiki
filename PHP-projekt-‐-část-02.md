@@ -23,23 +23,26 @@
 ```
 
 ### úprava `app\models\Book.php`
+- Přidáme metodu `getAll()`, která pomocí PDO načítá všechny knihy z databáze a vrací je jako asociativní pole.
 
 ```
 
 ```
 
 ### úprava `app\controllers\BookController.php`
-
+- Přidáme metodu `listBooks()`, která zavolá model `getAll()` a předá výsledek (`$books`) do `view/books_list.php`.
 ```
 
 ```
 
 ### nový soubor `app\controllers\books_list.php`
+- Slouží jako vstupní bod pro výpis knih – vytvoří instanci controlleru `BookController` a **zavolá** jeho metodu `listBooks()`.
 ```
 
 ```
 
 ### nový soubor `app\views\books\books_list.php`
+- Zobrazuje tabulku s výpisem knih předaných přes proměnnou `$books`, kterou dostane od **controlleru**.
 ```
 
 ```
