@@ -46,3 +46,9 @@
 ```
 
 ```
+
+##### Co dělá funkce `htmlspecialchars()`
+- Funkce htmlspecialchars() v PHP převádí speciální znaky na jejich HTML entity, aby se zabránilo XSS (Cross-site scripting) útokům (např. vložení `<script>`) a výstup byl bezpečný pro zobrazení v HTML.
+
+##### Co dělá funkce `number_format()`
+- Funkce `number_format()` v PHP slouží k formátování čísel, např. pro zobrazení desetinných míst, oddělení tisíců a změnu desetinné čárky – tedy tak, aby číslo vypadalo hezky a srozumitelně pro lidi.
