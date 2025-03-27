@@ -29,6 +29,10 @@
 
 ```
 
+##### `return $stmt->fetchAll(PDO::FETCH_ASSOC);`
+- `fetchAll(...)` „Získáme všechny řádky z výsledku SQL dotazu jako pole.“
+- `PDO::FETCH_ASSOC` znamená: Každý řádek vrátíme jako asociativní pole – tj. klíče budou názvy sloupců.“
+
 ### úprava `app\controllers\BookController.php`
 - Přidáme metodu `listBooks()`, která zavolá model `getAll()` a předá výsledek (`$books`) do `view/books_list.php`.
 ```
