@@ -20,3 +20,8 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
 
 5. **Zpětná vazba pro uživatele**  
    Po úspěšné aktualizaci je vhodné uživatele informovat, že změna proběhla v pořádku, případně zobrazit chybu v případě neúspěchu.
+
+---
+
+## Postup, jak implementovat editaci
+
