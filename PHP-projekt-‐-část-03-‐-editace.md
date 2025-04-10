@@ -72,7 +72,7 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
     <?php endif; ?>
 ```
 
-- Z pohledu editace nebo mazání záznamů jsou hlavně tyto řádky
+- Z pohledu editace nebo mazání záznamů jsou důležité hlavně tyto řádky - díky nim jsme schopni předat `id` někam dál...
 
 ```html
 <td>
