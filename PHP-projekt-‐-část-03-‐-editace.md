@@ -236,14 +236,14 @@ if (isset($_GET['edit'])) {
 
 ### 3) soubor app\controllers\book_update.php
 
-- Soubor `book_update.php` v adresáři `app/controllers` slouží k zpracování odeslaného formuláře pro úpravu knihy – přijme data pomocí metody `POST`, předá je modelu `Book`, kde se aktualizují údaje o konkrétní knize v databázi, a následně přesměruje uživatele zpět na stránku s výpisem knih, čímž dokončí proces editace.
+- Soubor `book_update.php` v adresáři `app/controllers` slouží k zpracování odeslaného formuláře pro úpravu knihy – přijme data pomocí metody `POST`, předá je modelu `Book`, kde se aktualizují údaje o konkrétní knize v databázi - metoda `update()`, a následně přesměruje uživatele zpět na stránku s výpisem knih, čímž dokončí proces editace.
 
 ```
 
 ```
 
 ### 4) soubor app\controllers\book_delete.php
-- v tomto souboru... 
+- Soubor `book_delete.php` v adresáři `app/controllers`slouží **k odstranění knihy z databáze** – na základě předaného `id` přes `GET` zavolá metodu `delete()` v modelu `Book`, která **daný záznam smaže, a poté přesměruje uživatele zpět na stránku s výpisem knih**, čímž potvrdí úspěšné smazání. 
 
 ```
 
