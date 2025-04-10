@@ -307,13 +307,6 @@ if (isset($_GET['edit'])) {
     }
 ```
 
-### soubor 
-- v tomto souboru... 
-
-```
-
-```
-
 ## Poznámky
 
 ### Proč někdy používáme GET a jindy POST?
