@@ -32,7 +32,7 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
  
 
 #### kód tabulky pro výpis knih a akčních tlačítek 
-```
+```html
     <h2>Výpis knih</h2>
     <?php if (!empty($books)): ?>
         <table class="table table-bordered table-hover">
@@ -70,6 +70,15 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
         <?php else: ?>
         <div class="alert alert-info">Žádná kniha nebyla nalezena.</div>
     <?php endif; ?>
+```
+
+- Z pohledu editace nebo mazání záznamů jsou hlavně tyto řádky
+
+```html
+<td>
+    <a href="?edit=<?= $book['id'] ?>" class="btn btn-sm btn-warning">Upravit</a>
+    <a href="../../controllers/book_delete.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Opravdu chcete smazat tuto knihu?');">Smazat</a>
+</td>
 ```
 
 ### soubor 
