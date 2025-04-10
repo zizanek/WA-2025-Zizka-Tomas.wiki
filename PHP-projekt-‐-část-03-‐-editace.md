@@ -153,6 +153,33 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
 
 ```
 
+- Velmi důležitá je zde podmínka `<?php if ($editMode): ?>`, která zajišťuje logiku pro zobrazení formuláře (formulář chceme  zobrazit, jen když dá uživatel pokyn k editaci). Tato podmínka souvisí s kódem, který je potřeba umístit na začátek souboru `books_edit_delete.php`
+
+```php
+<?php
+require_once '../../models/Database.php';
+require_once '../../models/Book.php';
+
+$db = (new Database())->getConnection();
+$bookModel = new Book($db);
+$books = $bookModel->getAll();
+
+$editMode = false;
+$bookToEdit = null;
+
+if (isset($_GET['edit'])) {
+    $editId = (int)$_GET['edit'];
+    $bookToEdit = $bookModel->getById($editId);
+    if ($bookToEdit) {
+        $editMode = true;
+    }
+}
+?>
+```
+
+
+
+
 ### soubor app\models\Book.php
 
 - do modelu je potřeba přidat metody, které budou zajišťovat potřebné DB operace
