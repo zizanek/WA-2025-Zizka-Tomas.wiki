@@ -314,11 +314,11 @@ if (isset($_GET['edit'])) {
 
 ```
 
-### Poznámky
+## Poznámky
 
-#### Proč někdy používáme GET a jindy POST?
+### Proč někdy používáme GET a jindy POST?
 
-##### GET:
+#### GET:
 - **GET = dotaz na něco (často čtení nebo výběr dat)**
 - Používá se, když něco chceme získat (GET data) – typicky ID z URL.
 - **Data se posílají v URL (jsou viditelná)**. 
@@ -329,7 +329,7 @@ if (isset($_GET['edit'])) {
   - neprovádíme žádnou změnu, nebo
   - provádíme jednoduchou akci (např. smazání), u které nevadí, že je to viditelné v URL
 
-##### POST:
+#### POST:
 - **POST = posíláme data (vytváření nebo úprava dat)**
 - Používá se, když něco odesíláme nebo měníme. **Data se posílají skrytě v těle požadavku (nejsou vidět v URL).**
 - Například: odeslání formuláře pro vytvoření nebo úpravu knihy.
