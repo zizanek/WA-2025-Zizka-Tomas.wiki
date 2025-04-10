@@ -285,7 +285,7 @@ if (isset($_GET['edit'])) {
 ### 4) soubor app\controllers\book_delete.php
 - Soubor `book_delete.php` v adresáři `app/controllers`slouží **k odstranění knihy z databáze** – na základě předaného `id` přes `GET` zavolá metodu `delete()` v modelu `Book`, která **daný záznam smaže, a poté přesměruje uživatele zpět na stránku s výpisem knih**, čímž potvrdí úspěšné smazání. 
 
-```
+```php
 <?php
     require_once '../models/Database.php';
     require_once '../models/Book.php';
