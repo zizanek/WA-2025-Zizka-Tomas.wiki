@@ -180,22 +180,68 @@ if (isset($_GET['edit'])) {
 
 
 
-### soubor app\models\Book.php
+### 2) soubor app\models\Book.php
 
 - do modelu je potřeba přidat metody, které budou zajišťovat potřebné DB operace
 
+#### metoda `getById`
+```php
+    public function getById($id) {
+        $sql = "SELECT * FROM books WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 ```
 
+#### metoda `update`
+```php
+    public function update($id, $title, $author, $category, $subcategory, $year, $price, $isbn, $description, $link) {
+        $sql = "UPDATE books 
+                SET title = :title,
+                    author = :author,
+                    category = :category,
+                    subcategory = :subcategory,
+                    year = :year,
+                    price = :price,
+                    isbn = :isbn,
+                    description = :description,
+                    link = :link
+                WHERE id = :id";
+    
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([
+            ':id' => $id,
+            ':title' => $title,
+            ':author' => $author,
+            ':category' => $category,
+            ':subcategory' => $subcategory,
+            ':year' => $year,
+            ':price' => $price,
+            ':isbn' => $isbn,
+            ':description' => $description,
+            ':link' => $link
+        ]);
+    }
 ```
 
-### soubor 
+#### metoda `delete`
+```php
+    public function delete($id) {
+        $sql = "DELETE FROM books WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([':id' => $id]);
+    }
+```
+
+### 3) soubor 
 - v tomto souboru... 
 
 ```
 
 ```
 
-### soubor 
+### 4) soubor 
 - v tomto souboru... 
 
 ```
