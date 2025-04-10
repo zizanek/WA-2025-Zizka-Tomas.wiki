@@ -27,8 +27,8 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
 
 ### 1) soubor app\views\books\books_edit_delete.php
 
-- v tomto souboru se zobrazí tabulka, kde navíc budou tlačítka pro editaci a mazání
-- pokud stiskneme tlačítko "editovat" zobrazí se formulář, do kterého se načtou data **podle předávaného id**
+- V tomto souboru se zobrazí tabulka, kde navíc budou tlačítka pro editaci a mazání.
+- Pokud stiskneme tlačítko "editovat" zobrazí se formulář, do kterého se načtou data **podle předávaného id**.
  
 
 #### kód tabulky pro výpis knih a akčních tlačítek 
@@ -182,7 +182,7 @@ if (isset($_GET['edit'])) {
 
 ### 2) soubor app\models\Book.php
 
-- do modelu je potřeba přidat metody, které budou zajišťovat potřebné DB operace
+- Do modelu je potřeba přidat metody, které budou zajišťovat potřebné DB operace.
 
 #### metoda `getById`
 ```php
@@ -234,14 +234,15 @@ if (isset($_GET['edit'])) {
     }
 ```
 
-### 3) soubor 
-- v tomto souboru... 
+### 3) soubor app\controllers\book_update.php
+
+- Soubor `book_update.php` v adresáři `app/controllers` slouží k zpracování odeslaného formuláře pro úpravu knihy – přijme data pomocí metody `POST`, předá je modelu `Book`, kde se aktualizují údaje o konkrétní knize v databázi, a následně přesměruje uživatele zpět na stránku s výpisem knih, čímž dokončí proces editace.
 
 ```
 
 ```
 
-### 4) soubor 
+### 4) soubor app\controllers\book_delete.php
 - v tomto souboru... 
 
 ```
