@@ -59,8 +59,8 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
                     <td><?= number_format($book['price'], 2, ',', ' ') ?> Kč</td>
                     <td><?= htmlspecialchars($book['isbn']) ?></td>
                     <td>
-                        <a href="?edit=<?= $book['id'] ?>" class="btn btn-sm btn-warning">✏️ Upravit</a>
-                        <a href="../../controllers/book_delete.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Opravdu chcete smazat tuto knihu?');">🗑️ Smazat</a>
+                        <a href="?edit=<?= $book['id'] ?>" class="btn btn-sm btn-warning">Upravit</a>
+                        <a href="../../controllers/book_delete.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Opravdu chcete smazat tuto knihu?');">Smazat</a>
                     </td>
                 </tr>
             <?php endforeach; ?>
