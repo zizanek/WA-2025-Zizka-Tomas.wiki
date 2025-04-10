@@ -25,7 +25,7 @@ Na rozdíl od jednoduchého přidání nebo výpisu dat musíme při editaci ře
 
 ## Postup, jak implementovat editaci
 
-### soubor app\views\books\books_edit_delete.php
+### 1) soubor app\views\books\books_edit_delete.php
 
 - v tomto souboru se zobrazí tabulka, kde navíc budou tlačítka pro editaci a mazání
 - pokud stiskneme tlačítko "editovat" zobrazí se formulář, do kterého se načtou data **podle předávaného id**
