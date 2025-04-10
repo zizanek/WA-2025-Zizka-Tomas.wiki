@@ -238,15 +238,73 @@ if (isset($_GET['edit'])) {
 
 - Soubor `book_update.php` v adresáři `app/controllers` slouží k zpracování odeslaného formuláře pro úpravu knihy – přijme data pomocí metody `POST`, předá je modelu `Book`, kde se aktualizují údaje o konkrétní knize v databázi - metoda `update()`, a následně přesměruje uživatele zpět na stránku s výpisem knih, čímž dokončí proces editace.
 
-```
+```php
+<?php
+    require_once '../models/Database.php';
+    require_once '../models/Book.php';
 
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $id = (int)$_POST['id'];
+        $title = htmlspecialchars($_POST['title']);
+        $author = htmlspecialchars($_POST['author']);
+        $category = htmlspecialchars($_POST['category']);
+        $subcategory = !empty($_POST['subcategory']) ? htmlspecialchars($_POST['subcategory']) : null;
+        $year = intval($_POST['year']);
+        $price = floatval($_POST['price']);
+        $isbn = htmlspecialchars($_POST['isbn']);
+        $description = htmlspecialchars($_POST['description']);
+        $link = htmlspecialchars($_POST['link']);
+
+        $db = (new Database())->getConnection();
+        $bookModel = new Book($db);
+
+        $success = $bookModel->update(
+            $id,
+            $title,
+            $author,
+            $category,
+            $subcategory,
+            $year,
+            $price,
+            $isbn,
+            $description,
+            $link
+        );
+
+        if ($success) {
+            header("Location: ../views/books/books_edit_delete.php");
+            exit();
+        } else {
+            echo "Chyba při aktualizaci knihy.";
+        }
+    } else {
+        echo "Neplatný požadavek.";
+    }
 ```
 
 ### 4) soubor app\controllers\book_delete.php
 - Soubor `book_delete.php` v adresáři `app/controllers`slouží **k odstranění knihy z databáze** – na základě předaného `id` přes `GET` zavolá metodu `delete()` v modelu `Book`, která **daný záznam smaže, a poté přesměruje uživatele zpět na stránku s výpisem knih**, čímž potvrdí úspěšné smazání. 
 
 ```
+<?php
+    require_once '../models/Database.php';
+    require_once '../models/Book.php';
 
+    if (isset($_GET['id'])) {
+        $id = (int)$_GET['id'];
+
+        $db = (new Database())->getConnection();
+        $bookModel = new Book($db);
+
+        if ($bookModel->delete($id)) {
+            header("Location: ../views/books/books_edit_delete.php");
+            exit();
+        } else {
+            echo "Chyba při mazání knihy.";
+        }
+    } else {
+        echo "Neplatný požadavek.";
+    }
 ```
 
 ### soubor 
@@ -256,3 +314,6 @@ if (isset($_GET['edit'])) {
 
 ```
 
+### Poznámky
+
+ 
