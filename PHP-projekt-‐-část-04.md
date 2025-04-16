@@ -40,6 +40,10 @@ ADD COLUMN user_id INT NOT NULL,
 ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
 ```
 
+### Vysvětlení
+- `ADD CONSTRAINT fk_books_user`
+  - Přidáváme pojmenované omezení (constraint).
+  - `fk_books_user` je název tohoto cizího klíče (můžeme ho pojmenovat jakkoli)
 
 
 ## XX) Uživatelské role v PHP
