@@ -44,7 +44,14 @@ ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELET
 - `ADD CONSTRAINT fk_books_user`
   - Přidáváme pojmenované omezení (constraint).
   - `fk_books_user` je název tohoto cizího klíče (můžeme ho pojmenovat jakkoli)
-
+- `FOREIGN KEY (user_id)`
+  - Říkáme, že sloupec `user_id` v tabulce `books` je cizí klíč.
+  - Ukazuje na jinou tabulku (v tomto případě `users`).
+- `REFERENCES users(id)`
+  - Cizí klíč odkazuje na sloupec `id` v tabulce `users`.
+  - Tím vzniká propojení: každá kniha je přiřazena nějakému uživateli.
+- `ON DELETE CASCADE`
+  - Pokud se uživatel (z tabulky `users`) smaže, pak se automaticky smažou všechny jeho knihy v tabulce books.
 
 ## XX) Uživatelské role v PHP
 
