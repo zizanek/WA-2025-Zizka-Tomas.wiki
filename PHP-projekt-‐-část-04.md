@@ -32,3 +32,20 @@ role ENUM('user', 'admin') NOT NULL DEFAULT 'user'
 
 
 ## 2) Úprava tabulky `books`
+- chceme do tabulky `books` přidat sloupec `user_id`, abychom mohli ke knize ukládat, který uživatel záznam s knihou vytvořil
+
+```sql
+ALTER TABLE books
+ADD COLUMN user_id INT NOT NULL,
+ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
+```
+
+
+
+## XX) Uživatelské role v PHP
+
+```php
+$_SESSION['user_id'] = $user['id'];
+$_SESSION['username'] = $user['username'];
+$_SESSION['role'] = $user['role']; // 'user' nebo 'admin'
+```
