@@ -13,7 +13,7 @@ Co nás čeká:
 - Upravovat výpisy a operace (edit/delete) podle přihlášeného uživatele a jeho role
 
 - Přidat tabulku a výpis komentářů
-
+```
 app/
 ├── controllers/
 │   ├── register.php
@@ -25,7 +25,7 @@ app/
 │       └── login.php
 ├── models/
 │   └── User.php
-
+```
 ## 1) Vytvoření tabulky `users`
 
 ```sql
