@@ -1,3 +1,12 @@
+## Uživatelské role
+| **Role**               | **Akce**                                                |
+|------------------------|---------------------------------------------------------|
+| Nepřihlášený           | Vidí výpis knih, ale nemůže nic přidávat ani upravovat  |
+| Přihlášený uživatel    | Může upravovat/smazat jen svoje knihy                   |
+| Admin                  | Může upravovat/smazat všechny knihy                     |
+
+
+
 ## 1) Vytvoření tabulky `users`
 
 ```sql
