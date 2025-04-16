@@ -40,7 +40,9 @@ ADD COLUMN user_id INT NOT NULL,
 ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE;
 ```
 
-### Vysvětlení
+### Vysvětlení `ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE`
+- Tento řádek vytvoří cizí klíč `user_id` v tabulce `books`, který odkazuje na `id` v tabulce `users`, a zajistí, že když se uživatel smaže, smažou se i jeho knihy.
+
 - `ADD CONSTRAINT fk_books_user`
   - Přidáváme pojmenované omezení (constraint).
   - `fk_books_user` je název tohoto cizího klíče (můžeme ho pojmenovat jakkoli)
