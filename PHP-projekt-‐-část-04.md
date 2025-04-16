@@ -5,7 +5,14 @@
 | Přihlášený uživatel    | Může upravovat/smazat jen svoje knihy                   |
 | Admin                  | Může upravovat/smazat všechny knihy                     |
 
+Co nás čeká:
+- Vytvořit registrační a přihlašovací formulář
 
+- Zavést session + auth.php pro kontrolu přihlášení
+
+- Upravovat výpisy a operace (edit/delete) podle přihlášeného uživatele a jeho role
+
+- Přidat tabulku a výpis komentářů
 
 ## 1) Vytvoření tabulky `users`
 
