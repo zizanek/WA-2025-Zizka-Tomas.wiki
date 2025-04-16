@@ -15,7 +15,7 @@ CREATE TABLE users (
 ```
 
 
-### Co je ENUM v MySQL?
+### Co je `ENUM` v MySQL?
 - `ENUM` je datový typ pro výčet předem definovaných hodnot.
 
 ```
@@ -29,3 +29,6 @@ role ENUM('user', 'admin') NOT NULL DEFAULT 'user'
   - Ukládá se velmi úsporně (interně jako číslo).
 - Nevýhoda:
   - Pokud bychom v budoucnu přidávali další role (např. editor), musíme měnit strukturu tabulky (ALTER TABLE ...)
+
+
+## 2) Úprava tabulky `books`
