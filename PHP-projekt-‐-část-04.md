@@ -21,12 +21,12 @@ app/
 │   ├── register.php
 │   ├── login.php
 │   └── logout.php
+├── models/
+│   └── User.php
 ├── views/
 │   └── auth/
 │       ├── register.php
 │       └── login.php
-├── models/
-│   └── User.php
 ```
 ## 1) Vytvoření tabulky `users`
 
