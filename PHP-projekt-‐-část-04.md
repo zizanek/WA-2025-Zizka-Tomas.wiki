@@ -13,7 +13,9 @@ Co nás čeká:
 - Upravovat výpisy a operace (edit/delete) podle přihlášeného uživatele a jeho role
 
 - Přidat tabulku a výpis komentářů
-```plaintext
+
+## Struktura souborů souvisejících s uživatelskými rolemi
+```
 app/
 ├── controllers/
 │   ├── register.php
