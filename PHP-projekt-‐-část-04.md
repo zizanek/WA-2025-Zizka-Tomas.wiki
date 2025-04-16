@@ -14,6 +14,18 @@ Co nás čeká:
 
 - Přidat tabulku a výpis komentářů
 
+app/
+├── controllers/
+│   ├── register.php
+│   ├── login.php
+│   └── logout.php
+├── views/
+│   └── auth/
+│       ├── register.php
+│       └── login.php
+├── models/
+│   └── User.php
+
 ## 1) Vytvoření tabulky `users`
 
 ```sql
