@@ -1,1 +1,1 @@
-aaa
+[aaa](https://github.com/zizanek/WA-2025-Zizka-Tomas/wiki/PHP-projekt-%E2%80%90-%C4%8D%C3%A1st-04)
