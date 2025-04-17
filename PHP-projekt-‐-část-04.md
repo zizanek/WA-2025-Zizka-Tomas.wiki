@@ -61,7 +61,7 @@ role ENUM('user', 'admin') NOT NULL DEFAULT 'user'
   - Pokud bychom v budoucnu přidávali další role (např. editor), musíme měnit strukturu tabulky (ALTER TABLE ...)
 
 
-## 2) Úprava tabulky `books`
+## 2) Úprava tabulky `books` - zatím toto přeskočíme
 - chceme do tabulky `books` přidat sloupec `user_id`, abychom mohli ke knize ukládat, který uživatel záznam s knihou vytvořil
 
 ```sql
@@ -84,6 +84,46 @@ ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELET
   - Tím vzniká propojení: každá kniha je přiřazena nějakému uživateli.
 - `ON DELETE CASCADE`
   - Pokud se uživatel (z tabulky `users`) smaže, pak se automaticky smažou všechny jeho knihy v tabulce books.
+
+## 3) Vytvoření frontendové stránky pro registraci `app/views/auth/register.php`
+
+```html
+zde bude kód
+```
+
+## 4) Vytvoření modelu pro registraci `app/models/User.php`
+
+```php
+zde bude kód
+```
+
+
+## 5) Vytvoření controlleru pro registraci `app/controllers/register.php`
+
+```php
+zde bude kód
+```
+
+## 6) Vytvoření frontendové stránky pro login `app/views/auth/login.php`
+
+```html
+zde bude kód
+```
+
+## 7) Úprava modelu `app/models/User.php`
+
+```php
+zde bude kód
+```
+
+## 8) Controller zajišťující přihlášení `app/controllers/login.php`
+
+```php
+zde bude kód
+```
+
+
+
 
 ## XX) Uživatelské role v PHP
 
