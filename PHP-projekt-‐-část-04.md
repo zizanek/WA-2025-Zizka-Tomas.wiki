@@ -87,14 +87,88 @@ ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELET
 
 ## 3) Vytvoření frontendové stránky pro registraci `app/views/auth/register.php`
 
+- níže uvedený kód obsahuje pouze formulář
+
 ```html
-zde bude kód
+<div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2>Registrace uživatele</h2>
+                </div>
+                <div class="card-body">
+                    <form id="registrationForm" action="../../controllers/register.php" method="post" >
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Uživatelské jméno:</label>
+                            <input type="text" id="username" name="username" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail (nepovinný):</label>
+                            <input type="email" id="email" name="email" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Jméno (nepovinné):</label>
+                            <input type="text" id="name" name="name" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="surname" class="form-label">Příjmení (nepovinné):</label>
+                            <input type="text" id="surname" name="surname" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Heslo:</label>
+                            <input type="password" id="password" name="password" class="form-control"
+                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"
+                                   title="Min. 8 znaků, 1 velké písmeno a 1 číslo" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password_confirm" class="form-label">Potvrzení hesla:</label>
+                            <input type="password" id="password_confirm" name="password_confirm" class="form-control" required>
+                            <div id="passwordMatchMessage" class="form-text text-danger d-none">
+                                Hesla se neshodují.
+                            </div>
+                        </div>
+
+                        
+
+                        <button type="submit" class="btn btn-success w-100">Registrovat se</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 ```
 
 ## 4) Vytvoření modelu pro registraci `app/models/User.php`
 
 ```php
-zde bude kód
+<?php
+
+class User {
+    private $db;
+
+    public function __construct($db) {
+        $this->db = $db;
+    }
+
+    public function existsByUsername($username) {
+        $stmt = $this->db->prepare("SELECT id FROM users WHERE username = ?");
+        $stmt->execute([$username]);
+        return $stmt->fetch() !== false;
+    }
+
+    public function register($username, $email, $password_hash, $name = null, $surname = null) {
+        $stmt = $this->db->prepare("
+            INSERT INTO users (username, email, password_hash, name, surname)
+            VALUES (?, ?, ?, ?, ?)
+        ");
+        return $stmt->execute([$username, $email, $password_hash, $name, $surname]);
+    }
+}
 ```
 
 
