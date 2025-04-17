@@ -87,7 +87,7 @@ ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELET
 
 ## 3) Vytvoření frontendové stránky pro registraci `app/views/auth/register.php`
 
-- níže uvedený kód obsahuje pouze formulář
+- níže uvedený kód obsahuje pouze formulář pro registraci
 
 ```html
 <div class="row justify-content-center">
@@ -142,6 +142,27 @@ ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELET
         </div>
     </div>
 ```
+
+- JS kontrola, zda jsou hesla stejná
+```
+<!-- Kontrola hesel v JS -->
+<script>
+    const form = document.getElementById('registrationForm');
+    const password = document.getElementById('password');
+    const confirm = document.getElementById('password_confirm');
+    const message = document.getElementById('passwordMatchMessage');
+
+    form.addEventListener('submit', function (e) {
+        if (password.value !== confirm.value) {
+            e.preventDefault();
+            message.classList.remove('d-none');
+        } else {
+            message.classList.add('d-none');
+        }
+    });
+</script>
+```
+
 
 ## 4) Vytvoření modelu pro registraci `app/models/User.php`
 
@@ -220,9 +241,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ```
 
 ## 6) Vytvoření frontendové stránky pro login `app/views/auth/login.php`
+- následující kód obsahuje formulář pro login stránku
 
 ```html
-zde bude kód
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2>Přihlášení uživatele</h2>
+                </div>
+                <div class="card-body">
+                    <form action="../../controllers/login.php" method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Uživatelské jméno:</label>
+                            <input type="text" id="username" name="username" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Heslo:</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Přihlásit se</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 ```
 
 ## 7) Úprava modelu `app/models/User.php`
