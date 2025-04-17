@@ -319,7 +319,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 ```
 
+## 9) Úprava souboru `app\views\books\book_list.php`
+- na začátek soubor je potřeba přidat zahájení session (uživatelské relace)
+```php
+<?php session_start(); ?>
+```
 
+- dále můžeme právě principu sessions využít např. tak že v navbaru zobrazíme `username` přihlášeného uživatele
+```html
+                    <ul class="navbar-nav ms-auto">
+                        <?php if (isset($_SESSION['username'])): ?>
+                            <li class="nav-item">
+                                <span class="nav-link text-white">Přihlášen jako: <strong><?= htmlspecialchars($_SESSION['username']) ?></strong></span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="../controllers/logout.php">Odhlásit se</a>
+                            </li>
+                        <?php else: ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="../views/auth/login.php">Přihlášení</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="../views/auth/register.php">Registrace</a>
+                            </li>
+                        <?php endif; ?>
+                    </ul>
+```
+
+
+## 9) Controller pro odhlášení `app\controllers\logout.php`
+
+```php
+<?php
+    session_start();
+    session_unset();     // smaže všechny session proměnné
+    session_destroy();   // zničí session
+
+    header("Location: book_list.php");
+    exit();
+```
 
 
 ## XX) Uživatelské role v PHP
