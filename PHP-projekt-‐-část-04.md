@@ -144,7 +144,7 @@ ADD CONSTRAINT fk_books_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELET
 ```
 
 - JS kontrola, zda jsou hesla stejná
-```
+```js
 <!-- Kontrola hesel v JS -->
 <script>
     const form = document.getElementById('registrationForm');
