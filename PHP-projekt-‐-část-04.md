@@ -2,7 +2,7 @@
 | **Role**               | **Akce**                                                |
 |------------------------|---------------------------------------------------------|
 | Nepřihlášený           | Vidí výpis knih, ale nemůže nic přidávat ani upravovat  |
-| Přihlášený uživatel    | Může upravovat/smazat jen svoje knihy                   |
+| Přihlášený uživatel    | Může přidávat a upravovat/smazat jen svoje knihy        |
 | Admin                  | Může upravovat/smazat všechny knihy                     |
 
 Co nás čeká:
