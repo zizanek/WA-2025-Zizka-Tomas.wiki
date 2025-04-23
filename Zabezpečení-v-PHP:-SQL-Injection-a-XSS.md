@@ -185,6 +185,7 @@ Příkazem v MySQL/MariaDB:
 ```sql
 SHOW GRANTS;
 ```
+Poznámka: zobrazí se pouze oprávnění aktuálně přihlášeného uživatele.
 
 V našem případě se zobrazí např.
 ```sql
@@ -218,11 +219,31 @@ GRANT SELECT, INSERT, UPDATE ON moje_databaze.* TO 'app_user'@'localhost';
 ```
 Tím zajistíme, že `app_user` může pracovat pouze s databází `moje_databaze` a nemůže např. mazat tabulky nebo přidávat nové uživatele.
 
-4) (volitelné) Aplikujeme změny:
+4) Aplikujeme změny:
 ```sql
 FLUSH PRIVILEGES;
 ```
+Takto připravený účet `app_user` je připraven pro reálný provoz bezpečného přístupu k databázi.
 
+5) Pokud bychom se rozhodli uživateli 'app_user' ještě **přidělit** právo mazat data z tabulek
+```sql
+GRANT DELETE ON moje_databaze.* TO 'app_user'@'localhost';
+```
+
+6) Naopak, pokud bychom se rozhodli uživateli 'app_user' **odebrat** právo mazat data z tabulek
+```sql
+REVOKE DELETE ON moje_databaze.* FROM 'app_user'@'localhost';
+```
+
+7) Zobrazení tabulky **`mysql.user`**, kde jsou oprávnění uložená
+```sql
+SELECT * FROM mysql.user;
+```
+
+**Shrnutí:**
+- Omezený uživatel = vyšší bezpečnost.
+- Pokud dojde k útoku (např. SQL injection), rozsah škod bude mnohem menší.
+- Aplikace v produkčním režimu by nikdy neměla používat superuživatele typu **root**.
 
 
 ## 3) Ochrana proti XSS (Cross-site scripting)
