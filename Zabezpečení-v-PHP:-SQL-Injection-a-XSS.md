@@ -164,6 +164,15 @@ Vstup bude uložen jako text, bez ohrožení databáze.</p>
 </form>
 ```
 
+#### 2.3.3 Jak fungují připravené SQL dotazy (prepared statements)
+- Připravené SQL dotazy (anglicky *prepared statements*) jsou technikou, která odděluje strukturu SQL příkazu od samotných dat. To zvyšuje bezpečnost aplikace a chrání ji před útoky typu SQL injection.
+- Místo toho, aby byl vstup od uživatele vkládán přímo do SQL dotazu jako text, použijeme tzv. „zástupce“ (placeholdery), například `?` nebo `:username`.
+- Uživatel může zadat jakýkoliv text (včetně ', ;, nebo DROP TABLE), ale tyto znaky nemají žádný vliv na strukturu dotazu.
+- Databáze považuje hodnoty pouze za data, nikoliv za kód.
+- Prepared statements automaticky escapují nebezpečné znaky a zabrání jejich zneužití. Jsou podporovány téměř všemi databázemi a jsou standardní součástí PDO v PHP.
+  - **Escapování** znamená, že určité znaky, které by mohly být nebezpečné nebo mít speciální význam (např. ', ", ;, nebo --), jsou převedeny na neškodnou podobu, aby je databáze nevnímala jako součást příkazu, ale jen jako obyčejný text.
+- Používání `prepare()` a `execute()` je jednoduchý a účinný způsob, jak ochránit webové aplikace před SQL injection. 
+
 
 
 Praktický útok, který by mohl smazat tabulku
