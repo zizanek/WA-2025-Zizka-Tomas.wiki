@@ -19,7 +19,14 @@ Na našem školním projektu s knihovnou si ukážeme, jak takové útoky funguj
 
 
 ### 2) Ochrana proti SQL injection
-Co je SQL injection a proč je nebezpečná
+
+#### Co je SQL injection a proč je nebezpečná
+SQL injection je útok, při kterém útočník zneužije nedostatečně ošetřený vstup a vloží do něj škodlivý SQL kód. Tím může například:
+
+- získat citlivá data z databáze,
+- obejít přihlášení,
+- smazat nebo upravit tabulky v databázi.
+
 
 Ukázka špatného kódu (bez prepare)
 
