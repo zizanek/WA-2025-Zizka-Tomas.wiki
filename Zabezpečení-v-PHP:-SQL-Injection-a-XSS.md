@@ -295,6 +295,11 @@ DROP USER 'app_user'@'localhost';
 ## 3) Ochrana proti XSS (Cross-site scripting)
 
 ### 3.1 Co je XSS a jak může vypadat útok
+**XSS (Cross-site Scripting)** je typ útoku, při kterém útočník vloží do webové stránky škodlivý JavaScriptový kód. Tento kód se následně spustí v prohlížeči jiného uživatele – například při zobrazení komentáře, názvu knihy, atd.
+
+XSS využívá toho, že webová stránka:
+- **zobrazí uživatelský vstup bez kontroly (escapování)**,
+- a **prohlížeč ho vykoná jako běžný kód**.
 
 ### 3.2 Ukázka výpisu **bez `htmlspecialchars()`**
 Vytvořte si soubor `app\views\xss-ukazky\xss_insecure.php` s kódem:
