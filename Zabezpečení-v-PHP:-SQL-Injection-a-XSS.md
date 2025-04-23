@@ -28,7 +28,15 @@ Na našem školním projektu s knihovnou si ukážeme, jak takové útoky funguj
 - smazat nebo upravit tabulky v databázi.
 
 
-Ukázka špatného kódu (bez prepare)
+### Ukázka špatného kódu (bez prepare) - nechráněný vstup
+
+```php
+$username = $_POST['username'];
+$password = $_POST['password'];
+
+$sql = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
+$result = $db->query($sql);
+
 
 Ukázka správného kódu (s prepare a execute)
 
