@@ -30,6 +30,11 @@ Na našem školním projektu s knihovnou si ukážeme, jak takové útoky funguj
 
 ### Ukázka špatného kódu (bez prepare) - nechráněný vstup
 
+Nejprve si vytvořte kopii vaší tabulky `users`
+```sql
+CREATE TABLE users_backup AS SELECT * FROM users;
+```
+
 ```php
 $username = $_POST['username'];
 $password = $_POST['password'];
