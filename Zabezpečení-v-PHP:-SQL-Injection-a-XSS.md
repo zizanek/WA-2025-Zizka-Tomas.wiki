@@ -36,6 +36,20 @@ $password = $_POST['password'];
 
 $sql = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
 $result = $db->query($sql);
+```
+
+Pokud útočník zadá do pole uživatelského jména:
+```sql
+' OR '1'='1
+```
+
+Výsledný SQL dotaz bude:
+```sql
+SELECT * FROM users WHERE username = '' OR '1'='1' AND password = '...';
+```
+
+Tím získá přístup bez znalosti správného hesla!
+
 
 
 Ukázka správného kódu (s prepare a execute)
