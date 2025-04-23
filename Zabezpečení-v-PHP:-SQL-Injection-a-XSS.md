@@ -39,7 +39,7 @@ CREATE TABLE users_demo (
 ```
 
 Vytvoříme soubor `app/views/auth/register_insecure.php` s následujícím kódem:
-```phtml
+```php
 <?php
     require_once '../../models/Database.php';
 
@@ -171,13 +171,16 @@ Vstup bude uložen jako text, bez ohrožení databáze.</p>
 - Databáze považuje hodnoty pouze za data, nikoliv za kód.
 - Prepared statements automaticky escapují nebezpečné znaky a zabrání jejich zneužití. Jsou podporovány téměř všemi databázemi a jsou standardní součástí PDO v PHP.
   - **Escapování** znamená, že určité znaky, které by mohly být nebezpečné nebo mít speciální význam (např. `'`, `"`, `;`, nebo `--`), jsou převedeny na neškodnou podobu, aby je databáze nevnímala jako součást příkazu, ale jen jako obyčejný text.
+  - V PHP s PDO se o escapování postará automaticky metoda `prepare()`, takže vývojář se nemusí starat o speciální znaky — a aplikace je bezpečnější.
 - Používání `prepare()` a `execute()` je jednoduchý a účinný způsob, jak ochránit webové aplikace před SQL injection. 
 
 
+### 2.4 Jak zjistit oprávnění DB uživatele
+Každé připojení k databázi probíhá pod určitým uživatelským účtem (např. `root`, `app_user`, `student_aplikace` apod.). Tento účet může mít různá oprávnění – například právo číst data, zapisovat, nebo dokonce mazat tabulky.
 
-Praktický útok, který by mohl smazat tabulku
+Zjištění oprávnění je důležité pro **zabezpečení databáze**, zejména pokud do aplikace zadává data i veřejný uživatel.
 
-Jak zjistit oprávnění DB uživatele
+
 
 ## 3) Ochrana proti XSS (Cross-site scripting)
 Co je XSS a jak může vypadat útok
