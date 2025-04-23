@@ -301,6 +301,15 @@ XSS využívá toho, že webová stránka:
 - **zobrazí uživatelský vstup bez kontroly (escapování)**,
 - a **prohlížeč ho vykoná jako běžný kód**.
 
+Pokud tento řetězec obsahující nějaký funkční JS kód vložíme např. do komentáře nebo názvu knihy, může:
+- spustit popup (alert)
+- odcizit cookie pomocí document.cookie
+- přesměrovat uživatele na škodlivou stránku
+- nebo vložit "phishing" formulář
+
+**Řešení:**
+- Při výpisu do HTML vždy používat **`htmlspecialchars()`**
+
 ### 3.2 Ukázka výpisu **bez `htmlspecialchars()`**
 Vytvořte si soubor `app\views\xss-ukazky\xss_insecure.php` s kódem:
 ```html
