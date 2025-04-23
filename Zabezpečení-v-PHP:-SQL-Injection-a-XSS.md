@@ -30,34 +30,58 @@ Na našem školním projektu s knihovnou si ukážeme, jak takové útoky funguj
 
 ### Ukázka špatného kódu (bez prepare) - nechráněný vstup
 
-Nejprve si vytvořte kopii vaší tabulky `users`
+Vytvoříme si tabulku `users_demo`
 ```sql
-CREATE TABLE users_backup AS SELECT * FROM users;
+CREATE TABLE users_demo (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(255)
+);
 ```
 
+Vytvoříme soubor `app/views/auth/register_insecure.php` s následujícím kódem:
 ```php
-$username = $_POST['username'];
-$password = $_POST['password'];
+<?php
+    require_once '../../models/Database.php';
 
-$sql = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
-$result = $db->query($sql);
+    $db = (new Database())->getConnection();
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $username = $_POST['username'];
+
+        // ❌ VULNERABLE SQL (špatně)
+        $sql = "INSERT INTO users_demo (username) VALUES ('$username')";
+
+        try {
+            $db->exec($sql);
+            echo "<div style='color:green;'>✅ Uživatelské jméno uloženo (NECHRÁNĚNO)</div>";
+        } catch (PDOException $e) {
+            echo "<div style='color:red;'>❌ Výjimka: " . $e->getMessage() . "</div>";
+        }
+    }
+?>
+
+<h2>🔥 Zranitelný formulář – demo SQL injection</h2>
+<p><strong>Zkuste zadat do pole:</strong><br>
+<code>test'); DROP TABLE demo_users; --</code></p>
+
+<form method="post">
+    <label>Uživatelské jméno:</label><br>
+    <input type="text" name="username"><br><br>
+    <button type="submit">Zaregistrovat</button>
+</form>
 ```
 
-Pokud útočník zadá do pole uživatelského jména:
+do pole `Uživatelské jméno:` vložte tento kód: 
+
 ```sql
-' OR '1'='1
+test'); DROP TABLE demo_users; --
 ```
 
-Výsledný SQL dotaz bude:
-```sql
-SELECT * FROM users WHERE username = '' OR '1'='1' AND password = '...';
-```
-
-Tím získá přístup bez znalosti správného hesla!
 
 
 
-Ukázka správného kódu (s prepare a execute)
+
+### Ukázka správného kódu (s prepare a execute)
 
 Praktický útok, který by mohl smazat tabulku
 
