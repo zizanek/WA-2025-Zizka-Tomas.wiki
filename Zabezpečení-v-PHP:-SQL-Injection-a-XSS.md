@@ -195,9 +195,34 @@ GRANT ALL PRIVILEGES ON *.* TO `root`@`localhost`
 #### 2.4.2 Proč je to důležité v kontextu SQL injection?
 I když má aplikace chybu (např. zranitelnost typu SQL injection), `škody budou výrazně omezené`, pokud má databázový uživatel pouze minimální oprávnění.
 
-Příklad:
+**Příklad:**
 - Pokud útočník zneužije SQL injection a DB uživatel **má právo** `DROP`, může smazat tabulku.
 - Pokud však DB uživatel **nemá právo** `DROP`, příkaz selže a data zůstanou zachována.
+
+**Doporučení:**
+- V produkční aplikaci nikdy nepoužívat uživatele `root`.
+- Vytvořit si speciálního databázového uživatele s co nejmenšími oprávněními.
+- Pravidelně kontrolovat oprávnění pomocí `SHOW GRANTS;`.
+
+#### 2.4.3 Ukázka: Vytvoření omezeného uživatele v MySQL
+Pokud nechceme, aby aplikace přistupovala k databázi jako `root`, vytvoříme si vlastního uživatele s omezenými právy, například `app_user`.
+
+1) Spustíme phpMyAdmin
+2) Vytvoříme nového uživatele:
+```sql
+CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'tajneheslo';
+```
+3) Udělíme pouze základní oprávnění (např. jen čtení a zápis):
+```sql
+GRANT SELECT, INSERT, UPDATE ON moje_databaze.* TO 'app_user'@'localhost';
+```
+Tím zajistíme, že `app_user` může pracovat pouze s databází `moje_databaze` a nemůže např. mazat tabulky nebo přidávat nové uživatele.
+4) (volitelné) Aplikujeme změny:
+```sql
+FLUSH PRIVILEGES;
+```
+
+
 
 ## 3) Ochrana proti XSS (Cross-site scripting)
 Co je XSS a jak může vypadat útok
