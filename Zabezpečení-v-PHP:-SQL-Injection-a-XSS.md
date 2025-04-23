@@ -243,7 +243,7 @@ SELECT * FROM mysql.user;
 8) Smazání uživatele v MySQL
 Obecně:
 ```sql
-DROP USER 'uživatelské_jméno'@'hostitel';
+DROP USER 'user_name'@'host';
 ```
 
 Příklad:
