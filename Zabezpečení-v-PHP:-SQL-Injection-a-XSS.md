@@ -217,6 +217,7 @@ CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'tajneheslo';
 GRANT SELECT, INSERT, UPDATE ON moje_databaze.* TO 'app_user'@'localhost';
 ```
 Tím zajistíme, že `app_user` může pracovat pouze s databází `moje_databaze` a nemůže např. mazat tabulky nebo přidávat nové uživatele.
+
 4) (volitelné) Aplikujeme změny:
 ```sql
 FLUSH PRIVILEGES;
