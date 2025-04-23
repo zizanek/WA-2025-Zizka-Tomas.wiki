@@ -240,7 +240,42 @@ REVOKE DELETE ON moje_databaze.* FROM 'app_user'@'localhost';
 SELECT * FROM mysql.user;
 ```
 
-8) Smazání uživatele v MySQL
+8) Další příkazy - vyzkoušejte
+
+Následující dotaz zobrazí:
+- ke kterým databázím (Db) má uživatel přístup,
+- z jakého hostitele (Host),
+- a jaká konkrétní oprávnění (SELECT, INSERT, …) uživatel má.
+```sql
+SELECT Db, Host, User, Select_priv, Insert_priv, Update_priv, Delete_priv
+FROM mysql.db
+WHERE User = 'app_user';
+```
+
+```sql
+SHOW GRANTS FOR 'app_user'@'localhost';
+```
+
+```sql
+SHOW GRANTS FOR CURRENT_USER();
+```
+
+```sql
+SELECT * FROM information_schema.SCHEMA_PRIVILEGES WHERE GRANTEE LIKE "'app_user'%";
+```
+
+```sql
+SELECT User, Host FROM mysql.user WHERE User = 'app_user';
+```
+
+```sql
+SELECT * FROM mysql.db WHERE User = 'app_user';
+```
+
+
+
+
+9) Smazání uživatele v MySQL
 Obecně:
 ```sql
 DROP USER 'user_name'@'host';
