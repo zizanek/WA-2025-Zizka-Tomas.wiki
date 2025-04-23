@@ -240,6 +240,17 @@ REVOKE DELETE ON moje_databaze.* FROM 'app_user'@'localhost';
 SELECT * FROM mysql.user;
 ```
 
+8) Smazání uživatele v MySQL
+Obecně:
+```sql
+DROP USER 'uživatelské_jméno'@'hostitel';
+```
+
+Příklad:
+```sql
+DROP USER 'app_user'@'localhost';
+```
+
 **Shrnutí:**
 - Omezený uživatel = vyšší bezpečnost.
 - Pokud dojde k útoku (např. SQL injection), rozsah škod bude mnohem menší.
