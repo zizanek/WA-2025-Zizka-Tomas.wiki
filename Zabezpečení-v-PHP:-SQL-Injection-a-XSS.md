@@ -39,7 +39,7 @@ CREATE TABLE users_demo (
 ```
 
 Vytvoříme soubor `app/views/auth/register_insecure.php` s následujícím kódem:
-```php
+```phtml
 <?php
     require_once '../../models/Database.php';
 
