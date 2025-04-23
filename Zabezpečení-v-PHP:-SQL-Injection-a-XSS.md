@@ -293,11 +293,81 @@ DROP USER 'app_user'@'localhost';
 
 
 ## 3) Ochrana proti XSS (Cross-site scripting)
-Co je XSS a jak může vypadat útok
 
-Ukázka výpisu bez htmlspecialchars()
+### 3.1 Co je XSS a jak může vypadat útok
 
-Ukázka bezpečného výpisu s htmlspecialchars()
+### 3.2 Ukázka výpisu **bez `htmlspecialchars()`**
+Vytvořte si soubor `app\views\xss-ukazky\xss_insecure.php` s kódem:
+```html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>XSS zranitelná verze</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
 
-Praktické zadání: Nech studenty zapsat <script> do pole
+<div class="container mt-5">
+    <h2 class="text-danger">Zranitelná verze</h2>
+    <p><strong>Zkuste zadat:</strong> <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></p>
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="comment" class="form-label">Komentář:</label>
+            <textarea name="comment" id="comment" class="form-control" rows="3"><?= $comment ?></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger">Odeslat</button>
+    </form>
+
+    <?php if ($comment): ?>
+        <h4 class="mt-4">Výpis komentáře:</h4>
+        <div class="border p-3 bg-white"><?= $comment ?></div>
+    <?php endif; ?>
+</div>
+
+</body>
+</html>
+```
+
+
+### 3.3 Ukázka bezpečného výpisu **s `htmlspecialchars()`**
+Vytvořte si soubor `app\views\xss-ukazky\xss_secure.php` s kódem:
+```html
+<?php
+$comment = $_POST['comment'] ?? '';
+?>
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>XSS bezpečná verze</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-success">Bezpečná verze s <code>htmlspecialchars()</code></h2>
+    <p><strong>Zkuste zadat:</strong> <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></p>
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="comment" class="form-label">Komentář:</label>
+            <textarea name="comment" id="comment" class="form-control" rows="3"><?= htmlspecialchars($comment) ?></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Odeslat</button>
+    </form>
+
+    <?php if ($comment): ?>
+        <h4 class="mt-4">Výpis komentáře:</h4>
+        <div class="border p-3 bg-white"><?= htmlspecialchars($comment) ?></div>
+    <?php endif; ?>
+</div>
+
+</body>
+</html>
+```
+
+
 
