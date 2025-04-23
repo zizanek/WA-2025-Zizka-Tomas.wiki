@@ -307,8 +307,16 @@ Pokud tento řetězec obsahující nějaký funkční JS kód vložíme např. d
 - přesměrovat uživatele na škodlivou stránku
 - nebo vložit "phishing" formulář
 
-**Řešení:**
+**Řešení a doporučení:**
 - Při výpisu do HTML vždy používat **`htmlspecialchars()`**
+- Ve formulářích kontrolujte délku a formát vstupu.
+- Na složitější výpisy (např. do atributů, URL atd.) existují další bezpečnostní techniky. Např:
+  - `htmlspecialchars($value, ENT_QUOTES)`
+    - zajistí escapování i jednoduchých a dvojitých uvozovek – důležité např. pro `value="..."`
+  - `urlencode()` nebo `rawurlencode()`
+    - zabrání vložení škodlivých znaků jako `?`, `&`, `"` nebo `javascript:`
+  - `json_encode($value)`: 
+    - zajistí bezpečný převod i u nebezpečných znaků jako uvozovky, zpětná lomítka atd.
 
 ### 3.2 Ukázka výpisu **bez `htmlspecialchars()`**
 Vytvořte si soubor `app\views\xss-ukazky\xss_insecure.php` s kódem:
