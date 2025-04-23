@@ -315,7 +315,8 @@ Pokud tento řetězec obsahující nějaký funkční JS kód vložíme např. d
     - zajistí escapování i jednoduchých a dvojitých uvozovek – důležité např. pro `value="..."`
   - `urlencode()` nebo `rawurlencode()`
     - zabrání vložení škodlivých znaků jako `?`, `&`, `"` nebo `javascript:`
-  - `json_encode($value)`: 
+  - `json_encode($value)`
+    - např. v `<script>var name = <?= json_encode($name) ?>;</script>` 
     - zajistí bezpečný převod i u nebezpečných znaků jako uvozovky, zpětná lomítka atd.
 
 ### 3.2 Ukázka výpisu **bez `htmlspecialchars()`**
