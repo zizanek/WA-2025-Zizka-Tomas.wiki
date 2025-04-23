@@ -86,7 +86,21 @@ INSERT INTO demo_users (username) VALUES ('test'); DROP TABLE users_demo; --')
 
 
 
-### Ukázka správného kódu (s prepare a execute)
+### 2.3 Ukázka správného kódu (s prepare a execute)
+
+#### 2.3.1 Bezpečná verze s použitím **anonymních placeholderů** 
+Používá se znak `**?**` místo konkrétního názvu sloupce – hodí se pro jednodušší dotazy, kde nezáleží na názvech parametrů.
+
+Vytvoříme soubor `app/views/auth/register_secure_v01.php` s následujícím kódem:
+```php
+```
+
+#### 2.3.2 Bezpečná verze s použitím pojmenovaných placeholderů
+Vytvoříme soubor `app/views/auth/register_secure_v02.php` s následujícím kódem:
+```php
+```
+
+
 
 Praktický útok, který by mohl smazat tabulku
 
