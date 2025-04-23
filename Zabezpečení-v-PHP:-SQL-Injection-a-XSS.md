@@ -74,7 +74,7 @@ Vytvoříme soubor `app/views/auth/register_insecure.php` s následujícím kód
 do pole `Uživatelské jméno:` vložte tento kód: 
 
 ```sql
-test'); DROP TABLE demo_users; --
+test'); DROP TABLE users_demo; --
 ```
 
 
