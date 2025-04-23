@@ -18,10 +18,10 @@ Na našem školním projektu s knihovnou si ukážeme, jak takové útoky funguj
 > Tento dokument slouží jako shrnutí bezpečnostních principů, které už ve své aplikaci využíváme – a které budete potřebovat i při vlastních projektech (např. blog nebo e-shop).
 
 
-### 2) Ochrana proti SQL injection
+## 2) Ochrana proti SQL injection
 
-#### Co je SQL injection a proč je nebezpečná
-SQL injection je útok, při kterém útočník zneužije nedostatečně ošetřený vstup a vloží do něj škodlivý SQL kód. Tím může například:
+### Co je SQL injection a proč je nebezpečná
+**SQL injection** je útok, při kterém útočník zneužije nedostatečně ošetřený vstup a vloží do něj škodlivý SQL kód. Tím může například:
 
 - získat citlivá data z databáze,
 - obejít přihlášení,
