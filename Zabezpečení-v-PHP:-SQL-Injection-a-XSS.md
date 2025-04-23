@@ -77,6 +77,11 @@ do pole `Uživatelské jméno:` vložte tento kód:
 test'); DROP TABLE users_demo; --
 ```
 
+Tím vznikne následující dotaz, který smaže tabulku `users_demo` z DB
+
+```sql
+INSERT INTO demo_users (username) VALUES ('test'); DROP TABLE users_demo; --')
+```
 
 
 
