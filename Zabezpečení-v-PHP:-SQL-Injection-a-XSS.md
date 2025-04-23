@@ -48,19 +48,19 @@ Vytvoříme soubor `app/views/auth/register_insecure.php` s následujícím kód
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = $_POST['username'];
 
-        // ❌ VULNERABLE SQL (špatně)
+        // VULNERABLE SQL (špatně)
         $sql = "INSERT INTO users_demo (username) VALUES ('$username')";
 
         try {
             $db->exec($sql);
-            echo "<div style='color:green;'>✅ Uživatelské jméno uloženo (NECHRÁNĚNO)</div>";
+            echo "<div style='color:green;'>Uživatelské jméno uloženo (NECHRÁNĚNO)</div>";
         } catch (PDOException $e) {
-            echo "<div style='color:red;'>❌ Výjimka: " . $e->getMessage() . "</div>";
+            echo "<div style='color:red;'>Výjimka: " . $e->getMessage() . "</div>";
         }
     }
 ?>
 
-<h2>🔥 Zranitelný formulář – demo SQL injection</h2>
+<h2>Zranitelný formulář – demo SQL injection</h2>
 <p><strong>Zkuste zadat do pole:</strong><br>
 <code>test'); DROP TABLE demo_users; --</code></p>
 
