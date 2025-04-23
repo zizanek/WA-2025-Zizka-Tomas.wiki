@@ -180,7 +180,24 @@ Každé připojení k databázi probíhá pod určitým uživatelským účtem (
 
 Zjištění oprávnění je důležité pro **zabezpečení databáze**, zejména pokud do aplikace zadává data i veřejný uživatel.
 
+#### 2.4.1 Jak zjistit oprávnění přihlášeného uživatele
+Příkazem v MySQL/MariaDB:
+```sql
+SHOW GRANTS;
+```
 
+V našem případě se zobrazí např.
+```sql
+GRANT ALL PRIVILEGES ON *.* TO `root`@`localhost` 
+```
+- „Uděluje všechna oprávnění (ALL PRIVILEGES) ke všem databázím a všem tabulkám (*.*) uživateli `root`, který se připojuje z `localhost`.“
+
+#### 2.4.2 Proč je to důležité v kontextu SQL injection?
+I když má aplikace chybu (např. zranitelnost typu SQL injection), `škody budou výrazně omezené`, pokud má databázový uživatel pouze minimální oprávnění.
+
+Příklad:
+- Pokud útočník zneužije SQL injection a DB uživatel **má právo** `DROP`, může smazat tabulku.
+- Pokud však DB uživatel **nemá právo** `DROP`, příkaz selže a data zůstanou zachována.
 
 ## 3) Ochrana proti XSS (Cross-site scripting)
 Co je XSS a jak může vypadat útok
