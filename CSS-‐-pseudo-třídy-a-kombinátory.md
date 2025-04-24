@@ -1,4 +1,5 @@
 ### Přehled CSS pseudo-tříd (pokročilejší)
+[CSS Pseudo-classes Reference](https://www.w3schools.com/cssref/css_ref_pseudo_classes.php)
 
 | Pseudo-třída | Popis | Příklad| Co dělá | Odkaz |
 |---|---|---|---|---|
