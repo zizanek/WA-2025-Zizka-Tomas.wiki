@@ -7,9 +7,29 @@
 Session (česky *sezení* nebo spíše *relace*) je mechanismus, jak **uchovávat data mezi jednotlivými HTTP požadavky**. PHP session umožňuje např. udržet informaci o tom, že je uživatel přihlášen, aniž by se musela přenášet v každém požadavku znovu.
 
 ## 2. Jak session funguje?
+- Při prvním požadavku PHP vygeneruje **unikátní ID relace** (např. `PHPSESSID`).
+- Toto ID se uloží do **cookie** v prohlížeči.
+- PHP na serveru vytvoří soubor, ve kterém ukládá data spojená s tímto ID.
+- Při dalším požadavku prohlížeč pošle ID zpět a PHP tak ví, komu session patří.
+
+## 3. Rozdíl mezi session a cookie
+| Vlastnost | Session (uživatelská relace) | Cookie |
+|---|---|---|
+| **Uložení dat**      | Na serveru                                             | V prohlížeči uživatele (klientovi)                  |
+| **Bezpečnost**       | Bezpečnější – uživatel nevidí obsah                   | Méně bezpečné – obsah může být čitelný a upravitelný |
+| **Identifikátor**    | PHP vygeneruje `PHPSESSID` a uloží ho do cookie       | Název a hodnota cookie nastavuješ ty                 |
+| **Trvání**           | Trvá do zavření prohlížeče nebo zrušení `session`     | Může trvat i dny/týdny (dle nastavené expirace)      |
+| **Velikost dat**     | Není výrazně omezeno (uloženo na serveru)             | Omezeno – typicky cca 4 KB                          |
+| **Použití**          | Přihlášení, nákupní košík, dočasná data               | Zapamatování preferencí, jazyka, přihlášení „napořád“ |
 
 
-## 3. Základní použití
+
+**Shrnutí:**
+- **Session** používáme, když nechceme, aby uživatel mohl vidět nebo upravovat uložená data. Typicky pro přihlášení.
+- **Cookie** se hodí pro méně citlivé informace, které mají zůstat dostupné i po zavření prohlížeče.
+- V praxi se často kombinují – např. PHP session si sama uloží do cookie jen session ID a všechna data pak spravuje bezpečně na serveru.
+
+## 4. Základní použití
 
 ```php
 <?php
