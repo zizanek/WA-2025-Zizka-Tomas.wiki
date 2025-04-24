@@ -62,7 +62,7 @@ Vytvoříme soubor `app/views/auth/register_insecure.php` s následujícím kód
 
 <h2>Zranitelný formulář – demo SQL injection</h2>
 <p><strong>Zkuste zadat do pole:</strong><br>
-<code>test'); DROP TABLE demo_users; --</code></p>
+<code>test'); DROP TABLE users_demo; --</code></p>
 
 <form method="post">
     <label>Uživatelské jméno:</label><br>
@@ -80,7 +80,7 @@ test'); DROP TABLE users_demo; --
 Tím vznikne následující dotaz, který smaže tabulku `users_demo` z DB
 
 ```sql
-INSERT INTO demo_users (username) VALUES ('test'); DROP TABLE users_demo; --')
+INSERT INTO users_demo (username) VALUES ('test'); DROP TABLE users_demo; --')
 ```
 
 
@@ -116,7 +116,7 @@ Vytvoříme soubor `app/views/auth/register_secure_v01.php` s následujícím k�
 
 <h2>Bezpečný formulář – demo bez SQL injection (v01)</h2>
 <p><strong>Zkuste zadat do pole:</strong><br>
-<code>test'); DROP TABLE demo_users; --</code><br>
+<code>test'); DROP TABLE users_demo; --</code><br>
 Výsledkem bude pouze vložení jména jako text, tabulka zůstane nedotčena.</p>
 
 <form method="post">
@@ -154,7 +154,7 @@ Vytvoříme soubor `app/views/auth/register_secure_v02.php` s následujícím k�
 
 <h2>Bezpečný formulář – demo bez SQL injection (v02)</h2>
 <p><strong>Zkuste zadat do pole:</strong><br>
-<code>test'); DROP TABLE demo_users; --</code><br>
+<code>test'); DROP TABLE users_demo; --</code><br>
 Vstup bude uložen jako text, bez ohrožení databáze.</p>
 
 <form method="post">
