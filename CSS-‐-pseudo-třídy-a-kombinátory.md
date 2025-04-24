@@ -1,5 +1,5 @@
 ### Přehled CSS pseudo-tříd (pokročilejší)
-[CSS Pseudo-classes Reference](https://www.w3schools.com/cssref/css_ref_pseudo_classes.php)
+[Odkaz: CSS Pseudo-classes Reference](https://www.w3schools.com/cssref/css_ref_pseudo_classes.php)
 
 | Pseudo-třída | Popis | Příklad| Co dělá | Odkaz |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@
 
 
 ### Přehled CSS kombinátorů
+[Odkaz: CSS Combinators](https://www.w3schools.com/css/css_combinators.asp)
 
 | Kombinátor | Název                          | Popis                                                                 | Příklad                              | Co vybere                                                          |
 |------------|--------------------------------|-----------------------------------------------------------------------|--------------------------------------|---------------------------------------------------------------------|
