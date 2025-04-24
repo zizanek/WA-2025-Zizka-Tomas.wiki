@@ -2,7 +2,7 @@
 
 | Pseudo-třída | Popis | Příklad| Co dělá | Odkaz |
 |---|---|---|---|---|
-| `:not(sel)`      | Vybere všechny prvky, **které neodpovídají** selektoru `sel`.         | `li:not(.active)`                         | Všechny `<li>`, které **nemají** třídu `.active`.                        |
+| `:not(sel)`      | Vybere všechny prvky, **které neodpovídají** selektoru `sel`.         | `li:not(.active)`                         | Všechny `<li>`, které **nemají** třídu `.active`.                        | [Odkaz](https://www.w3schools.com/cssref/sel_not.php) |
 | `:is(sel1, sel2)`| Zkrácený zápis pro více selektorů s **nižší specificitou**.           | `:is(h1, h2, h3).highlight`               | Nadpisy H1–H3 s třídou `.highlight`.                                     |
 | `:where(sel)`    | Funguje jako `:is()`, ale **nepřidává žádnou specificitu**.           | `:where(nav a, footer a)`                | Odkazy v `<nav>` a `<footer>`, snadno přepíšeš jinými styly.            |
 | `:has(sel)`      | Vybere prvek, **který obsahuje** selektor `sel`. *(⚠ Podpora nová)*   | `div:has(img)`                            | Všechny `<div>`, které obsahují `<img>`.                                 |
