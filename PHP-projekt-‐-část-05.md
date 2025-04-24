@@ -65,8 +65,11 @@ if (!isset($_SESSION['user_id'])) {
 ### 3. Úprava příslušného controlleru, který volá předchozí metodu (`app\controllers\BookController.php`)
 
 Je nyní nutné, aby se do modelu předalo ID přihlášeného uživatele.
-Úprava controlleru `BookController.php`bude váš dnešní implementační úkol...
+
+Úprava controlleru `BookController.php`bude váš dnešní implementační úkol... Dnes můžete využít AI...
+
 Cílem je, aby se do tabulky knihy uložilo i ID přihlášeného uživatele...
+
 ```php
 ```
 
