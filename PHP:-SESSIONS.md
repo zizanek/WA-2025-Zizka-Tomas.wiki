@@ -8,6 +8,10 @@ Session (česky *sezení* nebo spíše *relace*) je mechanismus, jak **uchováva
 
 ## 2. Jak session funguje?
 - Při prvním požadavku PHP vygeneruje **unikátní ID relace** (např. `PHPSESSID`).
+  - Když poprvé spustíme `session_start()` v PHP, automaticky se:
+    - vygeneruje unikátní ID sezení (náhodný řetězec),
+    - toto ID se uloží do cookie v prohlížeči pod názvem PHPSESSID,
+    - a zároveň PHP na serveru vytvoří soubor (např. sess_abc123...), kde uchovává data relace.  
 - Toto ID se uloží do **cookie** v prohlížeči.
 - PHP na serveru vytvoří soubor, ve kterém ukládá data spojená s tímto ID.
 - Při dalším požadavku prohlížeč pošle ID zpět a PHP tak ví, komu session patří.
@@ -15,7 +19,7 @@ Session (česky *sezení* nebo spíše *relace*) je mechanismus, jak **uchováva
 ## 3. Rozdíl mezi session a cookie
 | Vlastnost | Session (uživatelská relace) | Cookie |
 |---|---|---|
-| **Uložení dat**      | Na serveru                                             | V prohlížeči uživatele (klientovi)                  |
+| **Uložení dat**      | Na serveru                                             | V prohlížeči uživatele (na straně klienta)                  |
 | **Bezpečnost**       | Bezpečnější – uživatel nevidí obsah                   | Méně bezpečné – obsah může být čitelný a upravitelný |
 | **Identifikátor**    | PHP vygeneruje `PHPSESSID` a uloží ho do cookie       | Název a hodnota cookie nastavuješ ty                 |
 | **Trvání**           | Trvá do zavření prohlížeče nebo zrušení `session`     | Může trvat i dny/týdny (dle nastavené expirace)      |
@@ -47,4 +51,20 @@ unset($_SESSION['username']);
 // Zrušení celé session (např. při odhlášení)
 session_destroy();
 ?>
+```
+
+
+## 5. Praktické použití
+Uložení informací o přihlášení:
+```php
+$_SESSION['user_id'] = $user['id'];
+$_SESSION['role'] = $user['role'];
+```
+
+Kontrola přihlášení:
+```php
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
 ```
