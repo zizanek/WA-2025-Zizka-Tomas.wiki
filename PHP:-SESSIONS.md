@@ -77,7 +77,7 @@ session_start();
 
 // Po ověření uživatele
 if ($loginIsValid) {
-    session_regenerate_id(true); // 💡 Bezpečný způsob změny ID
+    session_regenerate_id(true); // Bezpečný způsob změny Session ID
     $_SESSION['user_id'] = $user['id'];
 }
 ```
