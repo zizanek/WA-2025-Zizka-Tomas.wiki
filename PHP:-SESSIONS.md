@@ -68,3 +68,18 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 ```
+
+## 6. Bezpečnostní tipy
+- Vždy používáme `session_start()` před výstupem HTML.
+- Po přihlášení lze zavolat `session_regenerate_id(true)` – tím se vytvoří nové ID a chráníme se proti session hijackingu.
+```php
+session_start();
+
+// Po ověření uživatele
+if ($loginIsValid) {
+    session_regenerate_id(true); // 💡 Bezpečný způsob změny ID
+    $_SESSION['user_id'] = $user['id'];
+}
+```
+- Chráníme si přístup k citlivým session proměnným (user_id, role).
+- Nepřenášíme session ID v URL – používáme výhradně cookies.
