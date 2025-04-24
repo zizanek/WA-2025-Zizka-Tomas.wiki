@@ -73,3 +73,18 @@ Cílem je, aby se do tabulky knihy uložilo i ID přihlášeného uživatele...
 ```php
 ```
 
+
+### 4. Odstranění Notice související se `session_start()`
+Pokud se vám objeví nějaké podobné hlášení:
+
+*Notice: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\WA-2025-Zizka-Tomas\Web01-SkA\03-php-projekt\app\views\books\book_list.php on line 1*
+
+lze vyřešit takto:
+
+
+```php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+```
