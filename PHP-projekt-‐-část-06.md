@@ -35,3 +35,38 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 ```
+
+### 3. Oprávnění upravovat a mazat
+
+Nyní musíme zajistit, aby se tlačítka `Upravit` a `Smazat` zobrazovala jen v řádcích kde `user_id` odpovídá přihlášenému uživateli.
+
+Zároveň ale uživatel s oprávněním administrátora může upravovat a mazat všechny knihy. 
+
+#### Úprava bloku `<td>Akce</td>`
+
+Tento blok kódu:
+```html
+<td>
+  <a href="?edit=<?= $book['id'] ?>" class="btn btn-sm btn-primary">Upravit</a>
+  <a href="../../controllers/book_delete.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Opravdu chcete smazat tuto knihu?');">Smazat</a>
+</td>
+```
+
+Nahradíme tímto kódem:
+```html
+<td>
+    <?php
+        $currentUserId = $_SESSION['user_id'] ?? null;
+        $isAdmin = ($_SESSION['role'] ?? '') === 'admin';
+        $ownsBook = $currentUserId == $book['user_id'];
+
+        if ($isAdmin || $ownsBook):
+    ?>
+        <a href="?edit=<?= $book['id'] ?>" class="btn btn-sm btn-primary">Upravit</a>
+        <a href="../../controllers/book_delete.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Opravdu chcete smazat tuto knihu?');">Smazat</a>
+    <?php else: ?>
+        <span class="text-muted">Bez oprávnění</span>
+    <?php endif; ?>
+</td>
+```
+
