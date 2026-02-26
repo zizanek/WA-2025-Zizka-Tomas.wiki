@@ -38,9 +38,11 @@ Tailwind CSS je tzv. **utility-first** CSS framework. Na rozdíl od Bootstrapu, 
 
 ## Jak začít (nejrychlejší cesta)
 
-Pro výukové účely nebo rychlé prototypy stačí do hlavičky <head> vašeho HTML vložit Play CDN:
+- [Get started with Tailwind CSS](https://tailwindcss.com/docs/installation/play-cdn)
+
+Pro výukové účely nebo rychlé prototypy stačí do hlavičky <head> vašeho HTML vložit CDN adresu:
 ```html
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 ```
 
 Poznámka: V ostrém provozu se Tailwind instaluje přes nástroj npm, který výsledné CSS optimalizuje a zmenší na minimum.
