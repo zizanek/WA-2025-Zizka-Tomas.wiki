@@ -8,7 +8,7 @@ Tailwind CSS je tzv. **utility-first** CSS framework. Na rozdíl od Bootstrapu, 
 
 1. **Rychlost vývoje:** Nemusíme neustále přepínat mezi HTML a CSS souborem. Vše se styluje přímo u elementu.
 2. **Konec vymýšlení názvů:** Už žádné `.article-wrapper-inner-final`. Používáme standardizované třídy.
-3. **Udržitelnost:** Když smažeme kus HTML, nezůstane vám v projektu žádný zbytečný CSS kód.
+3. **Udržitelnost:** Když smažeme kus HTML, nezůstane nám v projektu žádný zbytečný CSS kód.
 4. **Responzivita v základu:** Mobilní verze se tvoří pomocí jednoduchých předpon jako `md:` nebo `lg:`.
 
 ---
@@ -27,4 +27,16 @@ Tailwind CSS je tzv. **utility-first** CSS framework. Na rozdíl od Bootstrapu, 
 .card { background: white; padding: 20px; border-radius: 8px; shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
 .text { font-size: 18px; color: #333; }
 ```
+
+### Tailwind CSS
+```html
+<div class="bg-white p-5 rounded-lg shadow-md">
+  <p class="text-[18px] text-gray-800">Ahoj světe</p>
+</div>
+```
+
+---
+## Užitečné zdroje:
+- [Tailwind - oficiální dokumentace](https://tailwindcss.com)
+- [Tailwind - playground](https://play.tailwindcss.com/)
 
